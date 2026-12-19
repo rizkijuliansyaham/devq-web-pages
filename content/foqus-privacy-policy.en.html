@@ -1,0 +1,33 @@
+<h2>Summary</h2>
+<div class="card">
+  foQus stops the notification panel from opening by accident while you play games.
+  foQus settings <strong>stay on your device</strong> and <strong>no data is sent to our servers</strong>.
+</div>
+
+<h2>1. Accessibility Service</h2>
+<ul>
+  <li>foQus uses the <strong>Accessibility Service</strong> permission for one core function: detect when the system notification panel opens, close it again, and count your swipes until the number you set.</li>
+  <li>foQus <strong>does not read screen content</strong>, does not read notification text or content, and records nothing. Android requires the <code>canRetrieveWindowContent</code> capability to list interactive windows; foQus never reads the content tree. The service only uses system window metadata (package, type, size/position, and title when available) to recognize the notification panel.</li>
+  <li>This permission is optional. You can turn it off at any time in Android Accessibility settings.</li>
+</ul>
+
+<h2>2. Permissions Used</h2>
+<ul>
+  <li><strong>Accessibility Service (optional)</strong> to detect and close the notification panel and count swipes.</li>
+  <li><strong>Notifications</strong> (Android 13+) for informational and update messages.</li>
+  <li><strong>Internet</strong> for ads, minimum version check, and notifications.</li>
+</ul>
+
+<h2>3. Data Collected by Third-Party Services</h2>
+<ul>
+  <li><strong>Google AdMob</strong> serves ads and may use the device advertising ID, IP address and ad interaction data. Consent is managed through the UMP form (<em>Privacy Options</em> in Settings when available).</li>
+  <li><strong>Firebase Analytics</strong> records an app-open event with an anonymous installation ID, device model, OS version and app version for anonymous statistics.</li>
+  <li><strong>Firebase Remote Config and Cloud Messaging</strong> for the minimum version check and informational or update notifications.</li>
+  <li><strong>Google Play</strong> for In-App Update and In-App Review.</li>
+</ul>
+
+<h2>4. Children</h2>
+<p>foQus is not directed at children under 13 and does not knowingly collect personal data from children.</p>
+
+<h2>5. Contact</h2>
+<p>Privacy questions: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

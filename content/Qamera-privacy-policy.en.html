@@ -1,0 +1,52 @@
+<h2>1. Introduction</h2>
+<p>Qamera ("the App") is a camera and local device-to-device remote camera controller (<em>Host &amp; Remote Live View</em>) over a local Wi-Fi or Hotspot network without external servers, developed by <strong>devQ</strong> ("we", "us"). This Privacy Policy explains what information is processed when you use the App, how it is used, and the choices you have. By using the App, you agree to this policy.</p>
+
+<h2>2. Summary</h2>
+<ul>
+  <li>The App does not require an account or login.</li>
+  <li>We do not ask for your name, email address, phone number, or other personal identifiers to use the App.</li>
+  <li><em>Live View</em> streaming, QR pairing, and remote camera controls run <strong>directly between your devices on the local network</strong> and are <strong>never</strong> sent to or stored on our servers.</li>
+  <li>Photos and videos you capture are saved directly to your device storage/Gallery.</li>
+  <li>The App displays third-party ads (<strong>Google AdMob</strong>) and uses <strong>Firebase Analytics</strong>, <strong>Firebase Remote Config</strong>, and <strong>Google Play In-App Review</strong> when internet is available (see Section 5).</li>
+  <li>We do not sell your personal data.</li>
+</ul>
+
+<h2>3. Information Processed</h2>
+<p><strong>Camera &amp; local connection data.</strong> When you enable <em>Host QR</em> or <em>Remote</em> mode, the App opens a local WebSocket connection and local UDP discovery broadcast (on the same Hotspot or Wi-Fi network) secured with a temporary PIN token. Live View preview frames are transmitted only to your paired local Remote device and are never uploaded to the internet.</p>
+<p><strong>Data stored on your device.</strong> The App stores your local preferences (language and theme), a random anonymous installation UUID for analytics (deleted upon uninstall), and captured photos/videos in your device Gallery.</p>
+<p><strong>Data processed by third parties.</strong> When connected to the internet, embedded Google services may process technical device data such as Advertising ID, IP address, device brand/model, OS version, and app version (see Section 5).</p>
+
+<h2>4. App Permissions and Usage</h2>
+<ul>
+  <li><strong>Camera (<code>CAMERA</code>)</strong> — required for camera preview, taking photos, recording videos, and scanning QR codes to pair a Remote phone with a Host phone.</li>
+  <li><strong>Microphone (<code>RECORD_AUDIO</code>)</strong> — required to capture audio when recording videos.</li>
+  <li><strong>Local Network &amp; Wi-Fi (<code>ACCESS_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>)</strong> — used to detect your local IP address and discover nearby Qamera Host devices on the same Hotspot/Wi-Fi network without internet.</li>
+  <li><strong>Storage (<code>WRITE_EXTERNAL_STORAGE</code> for Android 9 and below)</strong> — used to save captured photos and videos to your Gallery. On Android 10+, media is saved via <code>MediaStore</code> without requiring permission to read your entire photo library.</li>
+  <li><strong>Internet (<code>INTERNET</code>)</strong> — used solely for Google AdMob ads, anonymous app-open analytics (<code>open_qamera</code>), Firebase Remote Config version checks, and Google Play reviews. Core camera and local remote features work offline.</li>
+</ul>
+<p>The App does not access your contacts, GPS location, call logs, or messages.</p>
+
+<h2>5. Ads and Third-Party Services</h2>
+<p>To support development and maintenance, Qamera uses the following third-party services:</p>
+<ul>
+  <li><strong>Google AdMob</strong> — serves ads (including App Open, Banner, and Rewarded video ads on the "Support devQ" button).</li>
+  <li><strong>Firebase Analytics</strong> — logs app-open events (<code>open_qamera</code>) with an anonymous installation UUID, device brand/model, OS version, and app version without persistent hardware identifiers (no IMEI/Android ID).</li>
+  <li><strong>Firebase Remote Config &amp; Google Play In-App Update</strong> — checks whether the installed version is supported or requires an update.</li>
+  <li><strong>Google Play In-App Review</strong> — facilitates rating and reviewing the App via official Google Play services.</li>
+</ul>
+<div class="card">
+  <p style="margin:0 0 6px;"><strong>Google Policy Links:</strong></p>
+  <ul style="margin:0;">
+    <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+    <li>How Google uses data from partner apps: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a></li>
+  </ul>
+</div>
+
+<h2>6. Children's Privacy</h2>
+<p>This App is not directed to children under the age of 13, and we do not knowingly collect personal information from children.</p>
+
+<h2>7. Changes to This Privacy Policy</h2>
+<p>We may update this Privacy Policy from time to time. Updates will be posted on this page with a revised date at the top.</p>
+
+<h2>8. Contact Us</h2>
+<p>If you have any questions or requests regarding this Privacy Policy, contact us at: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

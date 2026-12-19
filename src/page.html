@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id" data-title-id="{{titleId}}" data-title-en="{{titleEn}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index,follow" />
+  <title>{{titleId}}</title>
+  <meta name="description" content="{{description}}" />
+  <link rel="canonical" href="{{canonical}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{titleId}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta property="og:url" content="{{canonical}}" />
+  <meta name="theme-color" content="{{themeColor}}" />
+  <style>
+{{styles}}
+  </style>
+</head>
+<body>
+  {{paletteBar}}
+  <div class="wrap">
+    <header>
+      <div class="brand-row">
+        <span class="brand-badge">{{developer}}</span>
+        <span class="pkg-id">{{packageId}}</span>
+      </div>
+      <h1 data-lang="id">{{titleId}}</h1>
+      <h1 data-lang="en">{{titleEn}}</h1>
+      <p class="muted" data-lang="id">{{dateLabelId}}: {{updatedId}}</p>
+      <p class="muted" data-lang="en">{{dateLabelEn}}: {{updatedEn}}</p>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-id" type="button" class="active" onclick="setLang('id')">Bahasa Indonesia</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <section data-lang="id">
+{{contentId}}
+    </section>
+
+    <section data-lang="en">
+{{contentEn}}
+    </section>
+
+    <footer>
+      <p>&copy; {{year}} {{developer}} &mdash; {{app}} (<code>{{packageId}}</code>)</p>
+    </footer>
+  </div>
+  <script>
+{{script}}
+  </script>
+</body>
+</html>

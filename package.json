@@ -1,0 +1,11 @@
+{
+  "name": "devq-web-pages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kumpulan halaman legal (kebijakan privasi & syarat ketentuan) aplikasi devQ",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  }
+}

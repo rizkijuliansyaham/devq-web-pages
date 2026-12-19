@@ -1,0 +1,34 @@
+<h2>Ringkasan</h2>
+<div class="card">
+  foQus mencegah panel notifikasi terbuka tanpa sengaja saat kamu bermain game.
+  Pengaturan foQus <strong>tersimpan di perangkat kamu</strong> dan
+  <strong>tidak ada data yang dikirim ke server kami</strong>.
+</div>
+
+<h2>1. Layanan Aksesibilitas</h2>
+<ul>
+  <li>foQus memakai izin <strong>Layanan Aksesibilitas</strong> untuk satu fungsi inti: mendeteksi saat panel notifikasi sistem terbuka, menutupnya kembali, dan menghitung jumlah geseran sampai jumlah yang kamu atur.</li>
+  <li>foQus <strong>tidak membaca isi layar</strong>, tidak membaca teks atau isi notifikasi, dan tidak merekam apa pun. Agar Android mengizinkan daftar jendela sistem, layanan ini menandai kemampuan <code>canRetrieveWindowContent</code>; foQus tidak pernah membaca pohon kontennya. Layanan hanya memakai metadata jendela sistem (paket, jenis, ukuran/posisi, dan judul bila tersedia) untuk mengenali panel notifikasi.</li>
+  <li>Izin ini bersifat opsional. Kamu bisa mematikannya kapan saja di Pengaturan Aksesibilitas Android.</li>
+</ul>
+
+<h2>2. Izin yang Dipakai</h2>
+<ul>
+  <li><strong>Layanan Aksesibilitas (opsional)</strong> untuk mendeteksi dan menutup panel notifikasi serta menghitung swipe.</li>
+  <li><strong>Notifikasi</strong> (Android 13+) untuk pesan informasi dan pembaruan.</li>
+  <li><strong>Internet</strong> untuk iklan, cek versi minimum, dan notifikasi.</li>
+</ul>
+
+<h2>3. Data yang Dikumpulkan Layanan Pihak Ketiga</h2>
+<ul>
+  <li><strong>Google AdMob</strong> menayangkan iklan dan dapat memakai ID iklan perangkat, alamat IP, dan data interaksi iklan. Persetujuan diatur lewat formulir UMP (<em>Opsi Privasi</em> di Pengaturan bila tersedia).</li>
+  <li><strong>Firebase Analytics</strong> mencatat event pembukaan aplikasi dengan ID instalasi anonim, model perangkat, versi OS, dan versi aplikasi untuk statistik anonim.</li>
+  <li><strong>Firebase Remote Config dan Cloud Messaging</strong> untuk cek versi minimum dan notifikasi informasi atau pembaruan.</li>
+  <li><strong>Google Play</strong> untuk In-App Update dan In-App Review.</li>
+</ul>
+
+<h2>4. Anak-anak</h2>
+<p>foQus tidak ditujukan untuk anak di bawah 13 tahun dan tidak dengan sengaja mengumpulkan data pribadi anak.</p>
+
+<h2>5. Kontak</h2>
+<p>Pertanyaan tentang privasi: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

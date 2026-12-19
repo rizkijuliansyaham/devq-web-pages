@@ -1,0 +1,79 @@
+<h2>1. Pendahuluan</h2>
+<p>MontiQ ("Aplikasi") adalah aplikasi edukasi berisi 32 aktivitas belajar ala Montessori dalam 5 area kurikulum (Kehidupan Sehari-hari, Sensorial, Bahasa, Matematika, dan Budaya) untuk anak usia 2–8 tahun dan keluarga, mendukung 7 bahasa (Indonesia, Inggris, Arab, Spanyol, Prancis, Portugis Brasil, dan Rusia), dilengkapi fitur batas waktu bermain serta Gerbang Orang Tua (<em>Parental Gate</em>), dikembangkan oleh <strong>devQ</strong> ("kami"). Kebijakan Privasi ini menjelaskan informasi apa yang diproses saat Aplikasi digunakan, untuk apa informasi tersebut dipakai, serta perlindungan privasi anak yang kami terapkan. Dengan menggunakan Aplikasi, kamu (atau orang tua/wali) menyetujui kebijakan ini.</p>
+
+<h2>2. Ringkasan</h2>
+<div class="card">
+  MontiQ dirancang khusus untuk anak dan keluarga. Seluruh aktivitas belajar berjalan langsung <strong>di perangkat</strong>, tanpa akun, tanpa login, tanpa Advertising ID (<code>AD_ID</code>), dan tanpa mengumpulkan identitas pribadi anak maupun orang tua.
+</div>
+<ul>
+  <li>Aplikasi tidak memerlukan akun atau login.</li>
+  <li>Kami tidak meminta nama, email, nomor telepon, alamat, foto, maupun identitas pribadi lainnya.</li>
+  <li>Aplikasi <strong>tidak mengumpulkan Advertising ID (<code>AD_ID</code>)</strong> maupun izin Privacy Sandbox (<code>ACCESS_ADSERVICES_*</code>); iklan dari <strong>Google AdMob</strong> berjalan murni sebagai <strong>iklan kontekstual ramah anak (<em>child-directed</em>)</strong> dengan rating konten <strong>G</strong> tanpa personalisasi iklan berbasis minat (lihat bagian 5 &amp; 9).</li>
+  <li>Area Pengaturan, batas waktu bermain (termasuk layar kunci waktu habis), tautan eksternal, dan buka kunci akses permainan dilindungi oleh <strong>Gerbang Orang Tua (<em>Parental Gate</em>)</strong>.</li>
+  <li>Kami tidak menjual data pengguna dalam bentuk apa pun.</li>
+</ul>
+
+<h2>3. Informasi yang Kami Kumpulkan</h2>
+<p><strong>Data yang kami kumpulkan sendiri.</strong> Kami tidak mengumpulkan atau menyimpan data pribadi pengguna (baik anak maupun orang tua) di server milik kami. Karena tidak ada sistem akun atau login, kami tidak memiliki profil pengguna maupun riwayat pribadi.</p>
+<p><strong>Data yang tersimpan secara lokal di perangkatmu.</strong> Aplikasi menyimpan pengaturan secara lokal di penyimpanan privat perangkatmu, termasuk:</p>
+<ul>
+  <li>Pilihan bahasa (7 bahasa), jenis suara narasi TTS (perempuan/laki-laki), dan tema tampilan (terang/gelap/sistem).</li>
+  <li>Usia anak (opsional) dan filter rekomendasi aktivitas — hanya digunakan secara lokal untuk menampilkan aktivitas yang sesuai usia dan <strong>tidak pernah dikirim</strong> ke server kami.</li>
+  <li>Pengaturan batas waktu bermain (<em>Play Time Limit</em>) dan durasi sesi berjalan agar batas waktu tetap terjaga meski Aplikasi ditutup.</li>
+  <li>Daftar aktivitas anonim yang sudah dimainkan hari ini (disimpan secara lokal di perangkat, termasuk melalui Google Play Services Block Store tanpa backup cloud, dan direset otomatis setiap hari untuk kuota 2x/permainan/hari), status buka kunci akses sementara, status permintaan ulasan, serta pengenal acak anonim (UUID) per instalasi untuk statistik pembukaan aplikasi.</li>
+</ul>
+<p>Seluruh interaksi anak di dalam aktivitas belajar (seperti goresan jari saat menelusuri huruf di Huruf Amplas, susunan kartu, atau respons sensor kemiringan) hanya diproses secara <em>real-time</em> di layar perangkat dan tidak pernah direkam, disimpan, maupun dikirim ke mana pun. Data lokal akan terhapus seluruhnya saat Aplikasi di-uninstall atau datanya dibersihkan.</p>
+<p><strong>Data teknis yang diproses oleh layanan pihak ketiga.</strong> Layanan pihak ketiga yang digunakan Aplikasi (Google AdMob dan Firebase) dapat memproses informasi teknis perangkat secara terbatas — seperti merek/model perangkat, versi sistem operasi, versi aplikasi, alamat IP, dan event pembukaan aplikasi dengan UUID acak anonim (bukan Advertising ID, IMEI, maupun Android ID persisten) — semata-mata untuk menayangkan iklan kontekstual ramah anak, menjaga stabilitas, memeriksa pembaruan, dan mencegah penyalahgunaan (lihat bagian 5).</p>
+
+<h2>4. Izin Aplikasi dan Penggunaannya</h2>
+<ul>
+  <li><strong>Getaran (<code>VIBRATE</code>)</strong> — digunakan untuk memberikan umpan balik getaran tekstur saat anak menelusuri bentuk pada aktivitas seperti Huruf Amplas (<em>Sandpaper Letters</em>).</li>
+  <li><strong>Notifikasi (<code>POST_NOTIFICATIONS</code>)</strong> — opsional (Android 13+), digunakan untuk menerima notifikasi umum terkait pembaruan Aplikasi melalui topik Firebase Cloud Messaging.</li>
+  <li><strong>Akses Internet (<code>INTERNET</code>)</strong> — digunakan untuk memuat iklan kontekstual ramah anak (Google AdMob), memeriksa pembaruan versi Aplikasi (Firebase Remote Config &amp; Google Play In-App Update), mengirim statistik pembukaan aplikasi anonim (Firebase Analytics), serta memfasilitasi ulasan di Google Play.</li>
+</ul>
+<p>Pemutaran suara pelafalan huruf, efek suara sintetis, dan <em>Text-to-Speech</em> berjalan secara lokal di perangkat. Aplikasi secara eksplisit <strong>tidak memakai dan menghapus</strong> izin Advertising ID (<code>AD_ID</code>), Privacy Sandbox (<code>ACCESS_ADSERVICES_*</code>), biometrik (<code>USE_BIOMETRIC</code>/<code>USE_FINGERPRINT</code>), maupun layanan latar depan (<code>FOREGROUND_SERVICE</code>), serta <strong>tidak</strong> mengakses kamera, mikrofon (rekaman suara), lokasi GPS, kontak, galeri foto, maupun pesanmu.</p>
+
+<h2>5. Iklan dan Layanan Pihak Ketiga</h2>
+<p>Untuk mendukung pengembangan dan pemeliharaan Aplikasi agar tetap dapat diakses secara gratis, MontiQ menggunakan layanan pihak ketiga yang mematuhi kebijakan keluarga Google Play:</p>
+<ul>
+  <li><strong>Google AdMob (Mode Ramah Anak — Hanya Rewarded Video Kontekstual Opsional)</strong> — menayangkan iklan dengan konfigurasi <code>tagForChildDirectedTreatment</code>, rating konten maksimal <strong>G</strong> (<em>General Audiences</em>), serta penghapusan izin <code>AD_ID</code> dan <code>ACCESS_ADSERVICES_*</code> di manifest Android. Iklan yang dipersonalisasi (berbasis minat/perilaku) <strong>dinonaktifkan sepenuhnya</strong>. MontiQ <strong>tidak</strong> menampilkan iklan pembuka aplikasi (<em>App Open</em>), <em>banner</em>, <em>native</em>, maupun <em>interstitial</em>; satu-satunya iklan adalah video berbonus (<em>Rewarded Video</em>) opsional yang hanya dapat dipicu oleh orang tua di balik Gerbang Orang Tua untuk membuka akses penuh semua permainan sesuai batas waktu bermain. Untuk pengguna di Wilayah Ekonomi Eropa (EEA), Inggris, dan wilayah lain yang mewajibkannya, persetujuan dikelola melalui formulir UMP Google dengan penanda <code>tagForUnderAgeOfConsent</code>.</li>
+  <li><strong>Firebase Analytics</strong> — mencatat event pembukaan aplikasi (<code>open_monti_q</code>) beserta informasi teknis umum perangkat (merek, model, OS, versi aplikasi, dan UUID acak anonim per instalasi) untuk statistik anonim dan peningkatan kualitas Aplikasi.</li>
+  <li><strong>Firebase Remote Config &amp; Cloud Messaging</strong> — memeriksa versi minimum aplikasi guna menjaga kompatibilitas serta mengirimkan notifikasi topik umum terkait pembaruan.</li>
+  <li><strong>Google Play In-App Update &amp; In-App Review</strong> — memfasilitasi pembaruan aplikasi serta pemberian rating/ulasan langsung melalui layanan resmi Google Play.</li>
+</ul>
+<ul>
+  <li>Kebijakan Privasi Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+  <li>Cara Google menggunakan data dari aplikasi mitra: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a></li>
+  <li>Privasi dan Keamanan Firebase: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+</ul>
+
+<h2>6. Cara Kami Menggunakan Informasi</h2>
+<p>Informasi yang diproses digunakan semata-mata untuk menjalankan aktivitas belajar Montessori di perangkat, menyesuaikan rekomendasi aktivitas berdasarkan pengaturan lokal, menjaga batas waktu bermain anak, memeriksa ketersediaan pembaruan Aplikasi, memantau statistik penggunaan secara anonim, serta menayangkan iklan ramah anak guna mendukung pengembangan Aplikasi.</p>
+
+<h2>7. Penyimpanan dan Keamanan</h2>
+<p>Seluruh preferensi aplikasi, usia anak (jika diisi), dan batas waktu bermain disimpan secara lokal di penyimpanan privat perangkatmu. Komunikasi jaringan ke layanan pihak ketiga (Google AdMob, Firebase, dan Google Play) menggunakan koneksi terenkripsi (HTTPS). Kami berupaya menjaga keamanan Aplikasi, namun tidak ada metode penyimpanan atau transmisi elektronik yang sepenuhnya bebas risiko.</p>
+
+<h2>8. Pilihan dan Hakmu</h2>
+<ul>
+  <li><strong>Mengelola pengaturan lokal &amp; usia anak</strong> — orang tua/wali dapat mengubah atau menghapus pengaturan usia anak, batas waktu bermain, tema, maupun bahasa kapan saja melalui menu Pengaturan di balik Gerbang Orang Tua.</li>
+  <li><strong>Mengelola izin notifikasi</strong> — kamu dapat menonaktifkan izin notifikasi kapan saja melalui Setelan perangkat Android.</li>
+  <li><strong>Menghapus data lokal</strong> — hapus data Aplikasi melalui Setelan perangkat atau uninstall Aplikasi untuk menghapus seluruh preferensi lokal dan UUID anonim yang tersimpan di perangkat.</li>
+  <li><strong>Hak atas data pribadi</strong> — sesuai hukum yang berlaku (seperti UU Pelindungan Data Pribadi di Indonesia, GDPR di Eropa, dan COPPA di Amerika Serikat), orang tua/wali berhak meminta informasi, koreksi, atau penghapusan data. Karena kami tidak menyimpan data pribadi di server kami, sebagian besar pengaturan dapat langsung dikelola di perangkat, atau kamu dapat menghubungi kami untuk bantuan lebih lanjut.</li>
+</ul>
+
+<h2>9. Privasi Anak (Google Play Families Policy &amp; COPPA)</h2>
+<p>MontiQ dirancang untuk digunakan oleh anak-anak bersama bimbingan orang tua atau wali, dan kami berkomitmen mematuhi <strong>Google Play Families Policy</strong>, <strong>COPPA</strong> (<em>Children's Online Privacy Protection Act</em>), serta regulasi perlindungan data anak yang berlaku:</p>
+<ul>
+  <li>Kami tidak dengan sengaja mengumpulkan informasi pribadi yang dapat mengidentifikasi anak (seperti nama, email, foto, rekaman suara, lokasi akurat, atau nomor telepon).</li>
+  <li>Pengaturan usia anak bersifat opsional, hanya disimpan secara lokal di perangkat untuk menyaring rekomendasi aktivitas, dan tidak pernah dikirim ke server mana pun.</li>
+  <li>Semua permintaan iklan ke Google AdMob ditandai sebagai konten yang ditujukan untuk anak (<em>child-directed</em>) dengan rating konten <strong>G</strong> dan tanpa penargetan iklan berbasis perilaku.</li>
+  <li>Tautan eksternal, halaman Kebijakan Privasi, menu Pengaturan, dan opsi buka kunci akses permainan (iklan reward) dipisahkan dari area bermain anak menggunakan <strong>Gerbang Orang Tua (<em>Parental Gate</em>)</strong>.</li>
+</ul>
+<p>Jika kamu adalah orang tua atau wali dan meyakini anakmu telah mengirimkan informasi pribadi kepada kami tanpa persetujuanmu, segera hubungi kami melalui email di bawah ini agar kami dapat menindaklanjutinya dengan cepat.</p>
+
+<h2>10. Perubahan Kebijakan</h2>
+<p>Kami dapat memperbarui kebijakan ini dari waktu ke waktu untuk mencerminkan perubahan fitur atau regulasi. Versi terbaru akan selalu ditampilkan di halaman ini beserta tanggal pembaruannya. Dengan terus memakai Aplikasi setelah perubahan berlaku, kamu dianggap menyetujui kebijakan yang diperbarui.</p>
+
+<h2>11. Hubungi Kami</h2>
+<p>Jika orang tua, wali, atau pengguna memiliki pertanyaan tentang kebijakan privasi ini, hubungi:</p>
+<p>devQ — Email: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

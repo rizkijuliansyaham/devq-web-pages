@@ -1,0 +1,53 @@
+<h2>1. Pendahuluan</h2>
+<p>GistQ: Gist Notes ("Aplikasi") adalah aplikasi mobile untuk membaca, mencari, membuat, dan mengelola GitHub Gist yang dikembangkan oleh <strong>devQ</strong> ("kami"). Kebijakan Privasi ini menjelaskan informasi apa yang diproses saat kamu memakai Aplikasi, bagaimana informasi tersebut digunakan, dan pilihan yang kamu miliki.</p>
+
+<h2>2. Ringkasan</h2>
+<ul>
+  <li>Kamu dapat menjelajahi gist publik tanpa login.</li>
+  <li>Login dengan <strong>GitHub</strong> bersifat opsional dan digunakan untuk melihat gist milikmu (termasuk secret gist), membuat/mengedit/menghapus gist, dan memberi bintang pada gist langsung melalui API GitHub.</li>
+  <li>Kami tidak menyimpan isi gist maupun kata sandi GitHub kamu di server milik kami.</li>
+  <li>Aplikasi menampilkan iklan melalui Google AdMob untuk mendukung pengembangan aplikasi.</li>
+  <li>Kami tidak menjual data pribadimu.</li>
+</ul>
+
+<h2>3. Informasi yang Diproses</h2>
+<p><strong>Akun GitHub &amp; Autentikasi (opsional).</strong> Saat kamu memilih masuk dengan GitHub melalui Firebase Authentication, Aplikasi menerima token akses OAuth GitHub (scope <code>gist</code>) serta informasi profil dasar (username, nama tampilan, dan foto profil). Token sesi dan preferensi Aplikasi (bahasa, tema, serta durasi Mode Bebas Iklan) disimpan secara lokal di perangkatmu menggunakan <strong>penyimpanan terenkripsi (Android Keystore)</strong> dengan backup cloud Android dinonaktifkan (<code>allowBackup=false</code>), dan langsung dihapus ketika kamu keluar (Sign out) atau menghapus data Aplikasi.</p>
+<p><strong>Konten Gist.</strong> Seluruh operasi membaca, membuat, mengubah, menghapus, dan memberi bintang pada gist berkomunikasi langsung melalui <strong>HTTPS terenkripsi</strong> antara perangkatmu dan server <strong>GitHub (api.github.com / gist.githubusercontent.com)</strong> sesuai <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Kebijakan Privasi GitHub</a>.</p>
+<p><strong>Analitik &amp; Data Teknis Perangkat.</strong> Aplikasi membuat <strong>ID instalasi anonim (UUID acak per instalasi)</strong> — bukan IMEI, Android ID, maupun pengenal perangkat keras permanen — bersama informasi teknis dasar (merek/model perangkat, versi OS, dan versi Aplikasi) yang dikirim ke Firebase Analytics saat aplikasi dibuka untuk memantau stabilitas dan kompatibilitas. Layanan iklan Google juga dapat memproses data teknis perangkat (seperti ID iklan, alamat IP, dan interaksi iklan). Lihat bagian 5.</p>
+
+<h2>4. Izin Aplikasi</h2>
+<ul>
+  <li><strong>Akses Internet &amp; Status Jaringan</strong> — untuk berkomunikasi melalui HTTPS dengan GitHub API, Firebase, dan AdMob.</li>
+  <li><strong>Notifikasi (opsional)</strong> — untuk menerima pemberitahuan pembaruan aplikasi berbasis topik melalui Firebase Cloud Messaging (FCM).</li>
+  <li><strong>ID Iklan</strong> — digunakan oleh Google AdMob seperti dijelaskan pada bagian 5.</li>
+</ul>
+<p>Aplikasi tidak mengakses kontak, kamera, mikrofon, lokasi, galeri, maupun pesanmu.</p>
+
+<h2>5. Iklan dan Layanan Pihak Ketiga</h2>
+<p>Aplikasi menggunakan layanan pihak ketiga berikut:</p>
+<ul>
+  <li><strong>GitHub API &amp; Firebase Authentication</strong> — untuk autentikasi akun GitHub dan pengelolaan gist milikmu.</li>
+  <li><strong>Google AdMob</strong> — untuk menampilkan iklan (App Open, Native di dalam feed/halaman, dan Rewarded Video opsional yang memerlukan konfirmasi pengguna untuk setiap video guna mengaktifkan Mode Bebas Iklan sementara), mengukur performa, serta mencegah penipuan. Saat perangkat offline atau iklan AdMob tidak tersedia, Aplikasi dapat menampilkan promosi silang lokal (<em>House Ads</em>) untuk aplikasi devQ lainnya tanpa pelacakan pihak ketiga.</li>
+  <li><strong>Firebase Analytics</strong> — untuk mencatat statistik penggunaan dasar guna meningkatkan stabilitas dan kualitas Aplikasi.</li>
+  <li><strong>Firebase Remote Config &amp; Firebase Cloud Messaging (FCM)</strong> — untuk memeriksa versi minimum aplikasi, menyinkronkan konfigurasi aplikasi, dan mengirim notifikasi pembaruan umum.</li>
+</ul>
+<p>Pengolahan data oleh Google tunduk pada <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a> dan <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Cara Google menggunakan data dari aplikasi mitra</a>.</p>
+<p>Untuk pengguna di Wilayah Ekonomi Eropa (EEA), Inggris, dan wilayah yang mewajibkannya, Aplikasi menampilkan formulir persetujuan iklan (UMP) yang dapat diubah kapan saja melalui menu <strong>Opsi Privasi</strong> di halaman Saya.</p>
+
+<h2>6. Pilihan, Hak, dan Penghapusan Data</h2>
+<ul>
+  <li><strong>Keluar dari akun GitHub</strong> — buka tab Saya &gt; Keluar untuk langsung menghapus sesi dan token akses lokal di perangkatmu.</li>
+  <li><strong>Mencabut akses OAuth GitHub</strong> — kamu dapat mencabut izin GistQ kapan saja di <em>GitHub Settings &gt; Applications &gt; Authorized OAuth Apps</em>.</li>
+  <li><strong>Menghapus akun autentikasi Firebase</strong> — jika kamu ingin menghapus catatan akun autentikasi yang tersimpan di Firebase Authentication, kirim permintaan ke <a href="mailto:{{contactEmail}}">{{contactEmail}}</a> dengan menyertakan username GitHub-mu; kami akan memprosesnya dalam waktu maksimal 7 hari kerja.</li>
+  <li><strong>Mematikan personalisasi iklan</strong> — atur melalui Setelan perangkat &gt; Google &gt; Iklan atau menu Opsi Privasi di Aplikasi.</li>
+  <li><strong>Menghapus data lokal</strong> — hapus data Aplikasi di Setelan perangkat atau uninstall Aplikasi (UUID instalasi anonim dan preferensi lokal akan ikut terhapus).</li>
+</ul>
+
+<h2>7. Privasi Anak</h2>
+<p>Aplikasi ini tidak ditujukan untuk anak di bawah usia 13 tahun, dan kami tidak dengan sengaja mengumpulkan data pribadi dari anak di bawah 13 tahun.</p>
+
+<h2>8. Perubahan Kebijakan</h2>
+<p>Kami dapat memperbarui Kebijakan Privasi ini sewaktu-waktu. Versi terbaru beserta tanggal pembaruannya akan ditampilkan di halaman ini.</p>
+
+<h2>9. Hubungi Kami</h2>
+<p>Jika ada pertanyaan mengenai Kebijakan Privasi ini, hubungi kami melalui email: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a>.</p>

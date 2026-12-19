@@ -1,0 +1,46 @@
+<h2>Ringkasan</h2>
+<div class="card">
+  QBoard adalah keyboard Android dengan riwayat clipboard lokal. Riwayat clipboard
+  <strong>sepenuhnya tersimpan di perangkat kamu</strong>. Isi clipboard
+  <strong>tidak pernah diunggah</strong> ke server kami maupun pihak ketiga, dan QBoard
+  <strong>tidak merekam apa yang kamu ketik</strong>.
+</div>
+
+<h2>1. Isi Clipboard</h2>
+<ul>
+  <li>Selama QBoard dijadikan keyboard aktif, QBoard membaca clipboard sistem untuk menyalin teks yang baru kamu salin ke riwayat lokal. Saat aplikasi QBoard dibuka, clipboard juga dibaca untuk menyimpan teks terbaru bila belum ada di riwayat. Clipboard tidak dibaca oleh layanan latar atau overlay.</li>
+  <li>Teks disimpan di database lokal pada penyimpanan privat aplikasi. Cadangan otomatis Android dimatikan, jadi riwayat tidak ikut ke cadangan awan atau transfer perangkat.</li>
+  <li>Item yang tampak rahasia (kode OTP, nomor kartu, token, kata sandi) dikenali di perangkat dan disamarkan di panel. Pengenalan ini berjalan lokal dan tidak mengirim apa pun.</li>
+  <li>Riwayat dibatasi hingga 200 item non-sematan; item lama otomatis dihapus saat batas terlampaui. Item yang kamu sematkan tidak dihapus otomatis. Teks yang sama tidak diduplikasi, hanya dinaikkan ke urutan teratas.</li>
+  <li>Kamu bisa mengedit isi dan nama pengenal item, menyematkan, menjeda tangkap clipboard, menghapus satu item, menghapus semua riwayat, atau uninstall aplikasi untuk menghapus data secara permanen. Pengaturan keyboard (getaran, gaya panel, bahasa, emoji terbaru) juga hanya tersimpan di perangkat.</li>
+</ul>
+
+<h2>2. Data Ketikan</h2>
+<ul>
+  <li>QBoard <strong>tidak pernah merekam, menyimpan, mencatat, atau mengirim</strong> teks yang kamu ketik, termasuk kata sandi atau isi kolom lain.</li>
+  <li>QBoard hanya memakai koneksi input keyboard bawaan Android untuk mengetik karakter dan menempelkan item yang kamu pilih ke kolom yang sedang aktif.</li>
+  <li>Tidak ada saran kata, autocorrect, atau fitur lain yang mengirim ketikan ke server.</li>
+</ul>
+
+<h2>3. Izin yang Dipakai</h2>
+<ul>
+  <li><strong>Izin keyboard (Input Method)</strong> diberikan saat kamu memilih QBoard di pengaturan keyboard Android. Diperlukan agar QBoard bisa tampil sebagai keyboard dan menempelkan teks ke kolom aktif.</li>
+  <li><strong>Internet</strong> untuk iklan, cek versi minimum, dan fitur Firebase.</li>
+  <li><strong>Getaran</strong> untuk umpan balik tombol keyboard.</li>
+  <li><strong>Tidak ada</strong> izin layanan aksesibilitas, tampil di atas aplikasi lain, foreground service, notifikasi, biometrik, lokasi, kamera, atau mikrofon.</li>
+</ul>
+
+<h2>4. Data yang Dikumpulkan Layanan Pihak Ketiga</h2>
+<ul>
+  <li><strong>Google AdMob</strong> menayangkan iklan di layar aplikasi (bukan di keyboard atau panel clipboard) dan dapat memakai ID iklan perangkat, alamat IP, dan data interaksi iklan. Format iklan yang dipakai: App Open, native, interstitial, dan iklan reward opsional untuk mode bebas iklan sementara. Persetujuan diatur lewat formulir UMP (<em>Opsi Privasi</em> di Pengaturan bila tersedia).</li>
+  <li><strong>Mode bebas iklan</strong>: setelah menonton iklan reward, waktu berakhirnya disimpan lokal di perangkat. Bila internet tidak tersedia, aplikasi dapat menampilkan promosi aplikasi kami sendiri (katalog diambil lewat Firebase Remote Config dan disimpan lokal), tanpa pelacakan pribadi.</li>
+  <li><strong>Firebase Analytics</strong> mencatat event pembukaan aplikasi dengan ID instalasi anonim, model perangkat, versi OS, dan versi aplikasi untuk statistik anonim. Fitur ini hanya aktif bila diaktifkan di build rilis.</li>
+  <li><strong>Firebase Remote Config dan Cloud Messaging</strong> untuk cek versi minimum, katalog promosi offline, dan langganan topik informasi/pembaruan (tidak memakai izin notifikasi dan tidak pernah mengirim isi clipboard).</li>
+  <li><strong>Google Play</strong> untuk In-App Update dan In-App Review.</li>
+</ul>
+
+<h2>5. Anak-anak</h2>
+<p>QBoard tidak ditujukan untuk anak di bawah 13 tahun dan tidak dengan sengaja mengumpulkan data pribadi anak.</p>
+
+<h2>6. Kontak</h2>
+<p>Pertanyaan tentang privasi: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

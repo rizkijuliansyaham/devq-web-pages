@@ -1,0 +1,64 @@
+<h2>1. Pendahuluan</h2>
+<p>Quman ("Aplikasi") adalah aplikasi edukasi kebersihan interaktif dengan simulasi pemindai kuman (AR / mikroskop), pertempuran Penjaga Kesehatan, ensiklopedia mikroba (<em>Germpedia</em>), serta pengaturan skenario oleh orang tua yang dikembangkan oleh <strong>devQ</strong> ("kami"). Kebijakan Privasi ini menjelaskan informasi apa yang diproses saat kamu memakai Aplikasi, untuk apa informasi itu dipakai, dan pilihan yang kamu miliki. Dengan memakai Aplikasi, kamu menyetujui kebijakan ini.</p>
+
+<h2>2. Ringkasan</h2>
+<ul>
+  <li>Aplikasi tidak memerlukan akun atau login.</li>
+  <li>Kami tidak meminta nama, email, nomor telepon, atau identitas pribadi lain untuk memakai Aplikasi.</li>
+  <li>Kamera bersifat opsional (nonaktif secara bawaan) dan seluruh pemrosesan gambar dilakukan <strong>100% lokal di perangkatmu</strong> — tidak ada foto atau video yang diunggah ke server kami.</li>
+  <li>Aplikasi tidak menampilkan iklan pasif (tanpa banner, native, interstisial, maupun App Open) dan <strong>tidak mengakses Advertising ID (<code>AD_ID</code>)</strong>. Satu-satunya format iklan adalah <strong>Rewarded Video opsional</strong> dari <strong>Google AdMob (Mode Ramah Anak)</strong> yang hanya dapat diakses orang tua di balik Gerbang Orang Tua, serta layanan <strong>Firebase</strong> untuk analitik anonim &amp; pembaruan aplikasi (lihat bagian 5).</li>
+  <li>Kami tidak menjual data pribadimu.</li>
+</ul>
+
+<h2>3. Informasi yang Kami Kumpulkan</h2>
+<p><strong>Data yang kami kumpulkan sendiri.</strong> Kami tidak mengumpulkan atau menyimpan data pribadi pengguna di server milik kami. Karena tidak ada sistem login, kami tidak memiliki akun, profil, maupun riwayat pribadi pengguna.</p>
+<p><strong>Data yang tersimpan di perangkatmu.</strong> Aplikasi menyimpan preferensi pengaturan secara lokal di perangkatmu, termasuk pilihan bahasa, tema tampilan, status audio on/off, status kamera live (AR), pengaturan skenario orang tua (hasil pertempuran, tingkat kepadatan kuman, area pindai, jumlah ketukan kalahkan kuman, dan percepatan gerak per ketukan), serta catatan batas waktu bermain harian (kuota akses gratis 10 menit per hari dan tambahan waktu yang dibuka orang tua). Data ini hanya berada di perangkatmu dan terhapus saat Aplikasi di-uninstall atau datanya dibersihkan.</p>
+<p><strong>Foto yang kamu ambil.</strong> Jika kamu menekan tombol <em>Ambil Foto</em>, gambar hasil simulasi disimpan langsung ke galeri perangkatmu sendiri (album <code>Quman</code>). Kami tidak mengunggah, melihat, maupun membagikan foto tersebut.</p>
+<p><strong>Data yang diproses oleh pihak ketiga.</strong> Layanan pihak ketiga yang tertanam di Aplikasi (seperti Google AdMob Mode Ramah Anak dan Firebase) dapat memproses data teknis terbatas secara otomatis, seperti informasi perangkat dan sistem operasi, alamat IP, serta data interaksi aplikasi/iklan secara agregat (lihat bagian 5). Izin Advertising ID (<code>AD_ID</code>) dan Privacy Sandbox (<code>ACCESS_ADSERVICES_*</code>) secara eksplisit dihapus dari Aplikasi sesuai Google Play Families Policy.</p>
+
+<h2>4. Izin Aplikasi dan Penggunaannya</h2>
+<ul>
+  <li><strong>Kamera (<code>CAMERA</code>)</strong> — opsional (nonaktif secara bawaan dan hanya dapat diaktifkan melalui Mode Orang Tua), digunakan semata-mata untuk menampilkan pratinjau kamera AR dan mendeteksi area permukaan objek secara lokal di perangkat. Tidak ada aliran video atau gambar kamera yang dikirim keluar perangkat.</li>
+  <li><strong>Penyimpanan / Galeri (<code>WRITE_EXTERNAL_STORAGE</code> pada Android 9 ke bawah)</strong> — opsional, hanya digunakan saat kamu memilih tombol <em>Ambil Foto</em> agar hasil tangkapan layar simulasi dapat disimpan ke galeri perangkatmu.</li>
+  <li><strong>Notifikasi (<code>POST_NOTIFICATIONS</code>)</strong> — opsional (Android 13+), digunakan untuk menerima notifikasi informasi umum atau pembaruan Aplikasi melalui Firebase Cloud Messaging jika kamu mengizinkannya.</li>
+  <li><strong>Akses Internet (<code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>)</strong> — digunakan untuk memuat iklan video reward opsional melalui Google AdMob saat diminta orang tua, memeriksa pembaruan Aplikasi, layanan Firebase, serta memfasilitasi fitur ulasan di Google Play.</li>
+</ul>
+<p>Aplikasi tidak mengakses kontak, mikrofon (rekaman suara), lokasi GPS, log panggilan, pesan, biometrik (<code>USE_BIOMETRIC</code>/<code>USE_FINGERPRINT</code>), maupun Advertising ID (<code>AD_ID</code>).</p>
+
+<h2>5. Iklan dan Layanan Pihak Ketiga</h2>
+<p>Untuk mendukung pengembangan dan pemeliharaan Aplikasi sambil tetap aman bagi anak, Quman menggunakan layanan pihak ketiga berikut:</p>
+<ul>
+  <li><strong>Google AdMob (Mode Ramah Anak — Rewarded Video Saja)</strong> — Quman menyediakan <strong>akses gratis terbuka selama 10 menit per hari</strong> tanpa iklan pasif (tanpa banner, iklan native, interstisial, maupun iklan pembuka aplikasi / <em>App Open</em>). Jika batas harian 10 menit tercapai, Aplikasi menampilkan pengingat batas harian; orang tua dapat memilih menambah waktu bermain (<strong>+10 menit</strong> dengan 1 iklan atau <strong>+30 menit</strong> dengan 2 iklan) hanya setelah menyelesaikan <strong>Gerbang Orang Tua (Parental Gate)</strong>. Seluruh permintaan iklan dikonfigurasi dengan <code>tagForChildDirectedTreatment</code>, rating konten maksimal <strong>G</strong> (<em>General Audiences</em>), <strong>tanpa personalisasi iklan</strong> berbasis minat, serta tanpa izin <code>AD_ID</code> maupun <code>ACCESS_ADSERVICES_*</code> sesuai Google Play Families Policy.</li>
+  <li><strong>Google Firebase (Analytics, Remote Config, Cloud Messaging)</strong> — membantu kami memahami statistik penggunaan aplikasi secara anonim, memeriksa versi pembaruan, dan mengirimkan pemberitahuan umum terkait Aplikasi.</li>
+  <li><strong>Google Play In-App Review &amp; In-App Update</strong> — memfasilitasi pemberian rating/ulasan dan pembaruan Aplikasi langsung melalui layanan resmi Google Play.</li>
+</ul>
+<ul>
+  <li>Kebijakan Privasi Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+  <li>Cara Google menggunakan data dari aplikasi mitra: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a></li>
+  <li>Privasi &amp; Keamanan Firebase: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+</ul>
+<p>Untuk pengguna di Wilayah Ekonomi Eropa (EEA), Inggris, dan wilayah lain yang mewajibkannya, Aplikasi menampilkan formulir persetujuan (Google UMP) sebelum iklan ditampilkan, dan pilihan privasi dapat diubah kembali melalui menu <em>Opsi Privasi</em> di halaman Pengaturan.</p>
+
+<h2>6. Cara Kami Menggunakan Informasi</h2>
+<p>Informasi yang diproses digunakan semata-mata untuk menjalankan simulasi pemindai kuman &amp; ensiklopedia Germpedia di perangkatmu, menyimpan preferensi dan skenario orang tua secara lokal, menjaga stabilitas serta pembaruan Aplikasi, dan menampilkan iklan guna membiayai pengembangan Aplikasi.</p>
+
+<h2>7. Penyimpanan dan Keamanan</h2>
+<p>Seluruh preferensi aplikasi, pengaturan orang tua, dan pemrosesan pratinjau kamera dilakukan secara lokal di perangkatmu. Komunikasi jaringan ke layanan pihak ketiga (Google AdMob, Firebase, &amp; Google Play) menggunakan protokol terenkripsi (HTTPS). Kami berupaya menjaga keamanan Aplikasi, tetapi tidak ada metode penyimpanan atau transmisi data yang sepenuhnya bebas risiko.</p>
+
+<h2>8. Pilihan dan Hakmu</h2>
+<ul>
+  <li><strong>Mengelola izin sistem</strong> — kamu dapat mematikan Kamera Live kapan saja melalui Mode Orang Tua, atau mencabut izin Kamera, Penyimpanan, maupun Notifikasi melalui Setelan perangkat Android.</li>
+  <li><strong>Mengelola preferensi iklan</strong> — seluruh iklan di Aplikasi bersifat opsional (Rewarded Video di balik Gerbang Orang Tua) dan non-personalisasi tanpa menggunakan Advertising ID. Di wilayah yang berlaku, kamu juga dapat meninjau persetujuan lewat menu <em>Opsi Privasi</em> di Aplikasi.</li>
+  <li><strong>Menghapus data lokal</strong> — hapus data Aplikasi melalui Setelan perangkat atau uninstall Aplikasi untuk menghapus seluruh preferensi yang tersimpan di perangkat.</li>
+  <li><strong>Hak atas data pribadi</strong> — sesuai hukum yang berlaku (misalnya UU Pelindungan Data Pribadi di Indonesia dan GDPR di Eropa), kamu dapat meminta informasi, koreksi, atau penghapusan terkait data pribadimu. Karena kami tidak menyimpan data pribadi di server kami, permintaan terkait data iklan/analitik Google dapat dikelola melalui pengaturan akun/iklan Google.</li>
+</ul>
+
+<h2>9. Privasi Anak &amp; Peran Orang Tua</h2>
+<p>Quman dirancang sebagai alat bantu edukasi kebersihan yang digunakan oleh orang tua bersama anak, dan kami berkomitmen mematuhi <strong>Google Play Families Policy</strong> serta <strong>COPPA</strong>. Aplikasi tidak menampilkan iklan pasif apa pun, membatasi akses gratis harian menjadi 10 menit/hari untuk menjaga kesehatan mata anak, serta melindungi pengaturan skenario, aktivasi Kamera Live, dan akses iklan Rewarded Video di balik <strong>Gerbang Orang Tua (Parental Gate)</strong>. Seluruh permintaan iklan Google AdMob ditandai sebagai konten ramah anak (<em>child-directed</em>) dengan rating konten <strong>G</strong>, tanpa penargetan berbasis perilaku, dan tanpa izin <code>AD_ID</code>. Kami tidak dengan sengaja mengumpulkan data pribadi (seperti nama, email, foto, atau lokasi) dari anak di bawah usia 13 tahun. Jika kamu orang tua atau wali dan memiliki pertanyaan atau meyakini adanya data pribadi anak yang terkirim, silakan hubungi kami agar kami dapat segera menanganinya.</p>
+
+<h2>10. Perubahan Kebijakan</h2>
+<p>Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Versi terbaru akan ditampilkan di halaman ini beserta tanggal pembaruannya. Dengan terus memakai Aplikasi setelah perubahan, kamu dianggap menyetujui kebijakan yang diperbarui.</p>
+
+<h2>11. Hubungi Kami</h2>
+<p>Jika ada pertanyaan tentang kebijakan ini, hubungi:</p>
+<p>devQ — Email: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

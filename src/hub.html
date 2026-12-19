@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index,follow" />
+  <title>{{siteName}} — {{tagline}}</title>
+  <meta name="description" content="{{tagline}} — {{siteName}}" />
+  <link rel="canonical" href="{{baseUrl}}/" />
+  <meta name="theme-color" content="{{themeColor}}" />
+  <style>
+{{styles}}
+    .hub-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .hub-title { font-size: 1.65rem; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; }
+    .count-badge {
+      font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    }
+    .hub-sub { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+    .hub-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+      border-radius: 9px; border: 1px solid var(--border); background: var(--card);
+      color: var(--fg); font: inherit; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .controls { margin: 20px 0; }
+    .search-box { position: relative; max-width: 420px; }
+    .search-box input {
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      font: inherit; font-size: 0.92rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .page-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .page-card:hover { border-color: var(--accent); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .app-name { font-size: 1.05rem; font-weight: 650; margin: 0; color: var(--fg); }
+    .badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 2px 7px; border-radius: 5px;
+      background: var(--bg); color: var(--accent); border: 1px solid var(--border); margin-top: 4px;
+    }
+    .updated { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+    .page-pkg { color: var(--muted); font-size: 0.78rem; word-break: break-all; }
+    .page-url { font-size: 0.78rem; color: var(--fg); word-break: break-all; }
+    .page-actions { display: flex; gap: 8px; margin-top: auto; }
+    .page-actions .btn { flex: 1; justify-content: center; }
+    .btn.copied { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 40px 20px;
+      color: var(--muted); border: 1px dashed var(--border); border-radius: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--accent); color: var(--accent-fg);
+      font-weight: 600; font-size: 0.86rem; padding: 10px 16px; border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: opacity 0.2s, transform 0.2s; max-width: min(90vw, 460px);
+      overflow-wrap: anywhere; z-index: 10;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hub-footer { margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hub-header">
+      <div>
+        <h1 class="hub-title">
+          {{siteName}}
+          <span class="count-badge" id="totalCount">{{count}} Halaman</span>
+        </h1>
+        <p class="hub-sub">{{tagline}}</p>
+      </div>
+      <div class="hub-actions">
+        <button class="btn btn-primary" type="button" onclick="copyAll()">Copy Semua URL</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari aplikasi, package, atau jenis halaman..." aria-label="Cari halaman" />
+      </div>
+    </div>
+
+    <main class="grid" id="pageGrid">
+{{pageCards}}
+    </main>
+
+    <footer class="hub-footer">
+      <p>&copy; {{year}} {{developer}} &mdash; <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    var grid = document.getElementById('pageGrid');
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.page-card'));
+    var searchInput = document.getElementById('searchInput');
+    var totalCount = document.getElementById('totalCount');
+    var toast = document.getElementById('toast');
+    var toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    }
+
+    function fallbackCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function copyText(text, successMessage) {
+      function done() { showToast(successMessage || ('URL disalin: ' + text)); }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          if (fallbackCopy(text)) done(); else showToast('Gagal menyalin URL');
+        });
+      } else if (fallbackCopy(text)) {
+        done();
+      } else {
+        showToast('Gagal menyalin URL');
+      }
+    }
+
+    function copyUrl(btn) {
+      var url = btn.getAttribute('data-url');
+      copyText(url, 'URL disalin: ' + url);
+      var original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1400);
+    }
+
+    function copyAll() {
+      var urls = cards.filter(function (card) { return card.style.display !== 'none'; })
+        .map(function (card) { return card.getAttribute('data-url'); });
+      if (!urls.length) return;
+      copyText(urls.join('\n'), urls.length + ' URL disalin!');
+    }
+
+    function applyFilter() {
+      var query = (searchInput.value || '').trim().toLowerCase();
+      var visible = 0;
+      cards.forEach(function (card) {
+        var match = !query || (card.getAttribute('data-search') || '').indexOf(query) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      var empty = grid.querySelector('.empty-state');
+      if (!visible) {
+        if (!empty) {
+          empty = document.createElement('div');
+          empty.className = 'empty-state';
+          grid.appendChild(empty);
+        }
+        empty.textContent = 'Tidak ada halaman yang cocok dengan "' + searchInput.value.trim() + '"';
+      } else if (empty) {
+        empty.remove();
+      }
+      totalCount.textContent = visible + ' / ' + cards.length + ' Halaman';
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+  </script>
+</body>
+</html>

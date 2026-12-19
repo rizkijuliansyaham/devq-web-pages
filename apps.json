@@ -1,0 +1,194 @@
+{
+  "site": {
+    "name": "devQ Web Pages",
+    "tagline": "Kebijakan Privasi & Syarat Ketentuan aplikasi devQ",
+    "baseUrl": "https://devq.my.id/devq-web-pages",
+    "developer": "devQ",
+    "contactEmail": "qj.fdevs@gmail.com",
+    "year": 2026
+  },
+  "themes": {
+    "default": {
+      "light": { "bg": "#ffffff", "fg": "#1a1a1a", "muted": "#5c5c5c", "accent": "#0b6e4f", "accentFg": "#ffffff", "border": "#e2e2e2", "card": "#f7f9f8" },
+      "dark": { "bg": "#121414", "fg": "#e8eae9", "muted": "#9aa0a0", "accent": "#3ddc97", "accentFg": "#0b1b12", "border": "#2a2d2d", "card": "#1a1d1d" }
+    },
+    "qarib": {
+      "light": { "bg": "#ffffff", "fg": "#1a1a1a", "muted": "#5c5c5c", "accent": "#0f766e", "accentFg": "#ffffff", "border": "#e2e8f0", "card": "#f4f8f7" },
+      "dark": { "bg": "#0f1416", "fg": "#eaf0f0", "muted": "#9aa8a8", "accent": "#2dd4bf", "accentFg": "#0f1416", "border": "#223035", "card": "#162024" }
+    },
+    "clipboard": {
+      "light": { "bg": "#ffffff", "fg": "#1a1a1a", "muted": "#5c5c5c", "accent": "#1e88e5", "accentFg": "#ffffff", "border": "#e2e2e2", "card": "#f5f8fc" },
+      "dark": { "bg": "#121416", "fg": "#eae8e9", "muted": "#a09a9c", "accent": "#64b5f6", "accentFg": "#0b1220", "border": "#2a2f35", "card": "#181c21" }
+    },
+    "foqus": {
+      "light": { "bg": "#ffffff", "fg": "#1a1a1a", "muted": "#5c5c5c", "accent": "#4f46e5", "accentFg": "#ffffff", "border": "#e2e2e2", "card": "#f5f6fc" },
+      "dark": { "bg": "#121416", "fg": "#eae8e9", "muted": "#a09a9c", "accent": "#a5b4fc", "accentFg": "#111827", "border": "#2a2f35", "card": "#181c21" }
+    },
+    "qboard": {
+      "light": { "bg": "#ffffff", "fg": "#1a1a1a", "muted": "#5c5c5c", "accent": "#0f766e", "accentFg": "#ffffff", "border": "#e2e2e2", "card": "#f2faf8" },
+      "dark": { "bg": "#121416", "fg": "#eae8e9", "muted": "#a09a9c", "accent": "#5eead4", "accentFg": "#0b1b16", "border": "#2a2f35", "card": "#181c21" }
+    },
+    "mic": {
+      "light": { "bg": "#ffffff", "fg": "#1a1a1a", "muted": "#5c5c5c", "accent": "#be123c", "accentFg": "#ffffff", "border": "#e2e2e2", "card": "#faf7f8" },
+      "dark": { "bg": "#141213", "fg": "#eae8e9", "muted": "#a09a9c", "accent": "#fb7185", "accentFg": "#2b0b12", "border": "#2d2a2b", "card": "#1d1a1b" }
+    },
+    "gist": {
+      "light": { "bg": "#ffffff", "fg": "#1a1a1a", "muted": "#5c5c5c", "accent": "#0969da", "accentFg": "#ffffff", "border": "#e2e2e2", "card": "#f6f8fa" },
+      "dark": { "bg": "#0d1117", "fg": "#e6edf3", "muted": "#8b949e", "accent": "#58a6ff", "accentFg": "#0b1220", "border": "#30363d", "card": "#161b22" }
+    },
+    "qamera": {
+      "light": { "bg": "#ffffff", "fg": "#1a1a1a", "muted": "#5c5c5c", "accent": "#d97706", "accentFg": "#ffffff", "border": "#e2e2e2", "card": "#f8f7f4" },
+      "dark": { "bg": "#121216", "fg": "#eaeaea", "muted": "#9aa0a6", "accent": "#ffd740", "accentFg": "#2a2000", "border": "#282832", "card": "#1a1a22" }
+    },
+    "qube": {
+      "light": { "bg": "#faf5ec", "fg": "#4a3b2e", "muted": "#7b6b5c", "accent": "#c47b5a", "accentFg": "#ffffff", "border": "#e5d9c6", "card": "#f3ead9" },
+      "dark": { "bg": "#151824", "fg": "#f5efe6", "muted": "#b0a99f", "accent": "#e08a6f", "accentFg": "#1a1410", "border": "#2a2f42", "card": "#1d2131" },
+      "palette": ["#c47b5a", "#a8bfa0", "#d9a441", "#8fa6b8"]
+    },
+    "resume": {
+      "light": { "bg": "#F4F8FF", "fg": "#1B2B4B", "muted": "#5B6B86", "accent": "#2563EB", "accentFg": "#ffffff", "border": "#D8E0EE", "card": "#FFFFFF" },
+      "dark": { "bg": "#0A1730", "fg": "#DCE6F7", "muted": "#9FB0CC", "accent": "#6EA8FF", "accentFg": "#0A1730", "border": "#26427A", "card": "#10224A" }
+    }
+  },
+  "pages": [
+    {
+      "slug": "qarib-privacy-policy",
+      "type": "privacy",
+      "app": "Qarib",
+      "packageId": "com.devq.qarib_family_drive",
+      "updated": "2026-12-07",
+      "theme": "qarib"
+    },
+    {
+      "slug": "qarib-terms-of-service",
+      "type": "terms",
+      "app": "Qarib",
+      "packageId": "com.devq.qarib_family_drive",
+      "updated": "2026-12-08",
+      "theme": "qarib"
+    },
+    {
+      "slug": "qlipboard-privacy-policy",
+      "type": "privacy",
+      "app": "QlipBoard",
+      "packageId": "com.devq.clipboard_q",
+      "updated": "2026-12-13",
+      "theme": "clipboard"
+    },
+    {
+      "slug": "micq-privacy-policy",
+      "type": "privacy",
+      "app": "MicQ",
+      "packageId": "com.devq.micq_microphone_stream_audio",
+      "updated": "2026-11-25",
+      "theme": "mic"
+    },
+    {
+      "slug": "VolQ-privacy-policy",
+      "type": "privacy",
+      "app": "VolQ",
+      "packageId": "com.devq.volq",
+      "updated": "2026-11-15",
+      "theme": "default"
+    },
+    {
+      "slug": "qpadmote-privacy-policy",
+      "type": "privacy",
+      "app": "Qpadmote",
+      "packageId": "com.devq.tv_remote_gamepad",
+      "updated": "2026-11-27",
+      "theme": "default"
+    },
+    {
+      "slug": "sholatQ-privacy-policy",
+      "type": "privacy",
+      "app": "SholatQ",
+      "packageId": "com.devq.sholatq",
+      "updated": "2026-11-25",
+      "theme": "default"
+    },
+    {
+      "slug": "Quman-privacy-policy",
+      "type": "privacy",
+      "app": "Quman",
+      "packageId": "com.devq.quman_kuman_germs",
+      "updated": "2026-11-27",
+      "theme": "default"
+    },
+    {
+      "slug": "Qamera-privacy-policy",
+      "type": "privacy",
+      "app": "Qamera",
+      "packageId": "com.devq.camera_qamera",
+      "updated": "2026-11-17",
+      "theme": "qamera"
+    },
+    {
+      "slug": "montiq-privacy-policy",
+      "type": "privacy",
+      "app": "MontiQ",
+      "packageId": "com.devq.montiq_montessori_kids",
+      "updated": "2026-11-27",
+      "theme": "default"
+    },
+    {
+      "slug": "gistq-privacy-policy",
+      "type": "privacy",
+      "app": "GistQ: Gist Notes",
+      "packageId": "com.devq.gistq_gist_notes",
+      "updated": "2026-12-01",
+      "theme": "gist"
+    },
+    {
+      "slug": "ResumeQ-privacy-policy",
+      "type": "privacy",
+      "app": "ResumeQ",
+      "packageId": "com.devq.resumeq",
+      "updated": "2026-11-03",
+      "dateLabelId": "Berlaku sejak",
+      "dateLabelEn": "Effective",
+      "theme": "resume"
+    },
+    {
+      "slug": "MideaQ-privacy-policy",
+      "type": "privacy",
+      "app": "MideaQ",
+      "packageId": "com.devq.mideaq",
+      "updated": "2026-10-25",
+      "dateLabelId": "Berlaku efektif",
+      "theme": "default"
+    },
+    {
+      "slug": "qube-privacy-policy",
+      "type": "privacy",
+      "app": "Qube",
+      "packageId": "com.devq.qube_wooden_puzzle",
+      "updated": "2026-12-18",
+      "theme": "qube"
+    },
+    {
+      "slug": "foqus-privacy-policy",
+      "type": "privacy",
+      "app": "foQus",
+      "packageId": "com.devq.focus_on_gaming_q",
+      "updated": "2026-12-16",
+      "theme": "foqus"
+    },
+    {
+      "slug": "qboard-privacy-policy",
+      "type": "privacy",
+      "app": "QBoard",
+      "packageId": "com.devq.keyboard_clipboard_q",
+      "updated": "2026-12-20",
+      "theme": "qboard"
+    },
+    {
+      "slug": "usahaq-privacy-policy",
+      "type": "privacy",
+      "app": "UsahaQ",
+      "packageId": "com.devq.usahaq_umkm_support",
+      "updated": "2026-12-09",
+      "theme": "default"
+    }
+  ]
+}

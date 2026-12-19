@@ -1,0 +1,48 @@
+<p>Kebijakan ini menjelaskan data apa yang dikumpulkan aplikasi ResumeQ ("kami", "aplikasi"), untuk apa data itu dipakai, dan bagaimana kamu bisa menghapusnya.</p>
+
+<h3>1. Data yang disimpan di perangkat</h3>
+<p>ResumeQ bekerja secara <strong>offline</strong>. Isi resume (nama, kontak, pengalaman, pendidikan, keahlian, proyek, sertifikat, bahasa, foto resume) dan pengaturan (tema, bahasa, warna tersimpan) disimpan di perangkat kamu. Data ini tidak dikirim ke server kecuali kamu masuk dan menyinkronkan resume.</p>
+<p><strong>Pemrosesan di perangkat (on-device):</strong> fitur terjemahan dan deteksi bahasa (Google ML Kit) berjalan sepenuhnya di perangkat; model bahasa diunduh sekali lalu dipakai offline, dan <strong>teks resume kamu tidak pernah dikirim ke server</strong> untuk diterjemahkan. Import resume dari PDF (buatan ResumeQ atau "Save to PDF" LinkedIn) juga dibaca dan diproses di perangkat; berkas PDF tidak diunggah ke server kami.</p>
+<p><strong>Kapan butuh koneksi internet:</strong> mengedit resume tetap bisa dilakukan sepenuhnya <strong>offline</strong> — kamu bisa mengisi, mengubah, dan melihat pratinjau resume tanpa internet, dan perubahan tersimpan di perangkat. Namun fitur yang memakai iklan atau poin <strong>wajib online</strong>: membuat resume baru, menduplikasi, mengimpor resume, mengunduh/mengekspor (menyimpan atau membagikan) PDF, serta menambah poin dengan menonton iklan. Fitur-fitur ini memerlukan jaringan untuk memuat dan memverifikasi iklan, atau memotong poin di server. Saat offline, aplikasi akan memberi tahu bahwa koneksi internet diperlukan.</p>
+
+<h3>2. Data yang dikumpulkan saat kamu masuk dengan Google</h3>
+<div class="table-wrap">
+  <table>
+    <tr><th>Data</th><th>Tujuan</th></tr>
+    <tr><td>Nama, email, foto akun Google, ID pengguna Firebase</td><td>Membuat dan menampilkan akun kamu</td></tr>
+    <tr><td>Isi resume yang kamu sinkronkan (tanpa foto resume)</td><td>Menyimpan cadangan dan memulihkan resume di perangkat lain</td></tr>
+    <tr><td>Saldo poin</td><td>Fitur poin di aplikasi (menambah lewat menonton iklan, memakai untuk membuat/menduplikat/import resume dan membuka PDF)</td></tr>
+    <tr><td>Token notifikasi (FCM), platform, versi aplikasi</td><td>Mengirim notifikasi ke perangkat kamu</td></tr>
+  </table>
+</div>
+<p>Data akun disimpan di Google Firebase (Authentication dan Cloud Firestore), dan hanya bisa dibaca oleh akun kamu sendiri.</p>
+<p><strong>Verifikasi iklan berhadiah (SSV):</strong> saat kamu menonton iklan berhadiah untuk menambah poin, ID pengguna Firebase kamu dikirim ke server verifikasi kami (berjalan di Vercel) melalui Google AdMob, agar poin diberikan ke akun yang benar dan untuk mencegah penyalahgunaan. Yang dikirim hanya ID pengguna tersebut — bukan nama, email, atau isi resume kamu.</p>
+
+<h3>3. Data yang dikumpulkan otomatis</h3>
+<ul>
+  <li><strong>Analitik (Firebase Analytics):</strong> ID instalasi anonim yang dibuat oleh aplikasi, merek/model perangkat, sistem operasi, dan versi aplikasi, saat aplikasi dibuka. Dipakai untuk memahami perangkat pengguna dan memperbaiki aplikasi. ID ini bukan ID hardware dan terhapus saat aplikasi di-uninstall.</li>
+  <li><strong>Iklan (Google AdMob):</strong> aplikasi menampilkan iklan. AdMob dapat mengumpulkan ID iklan perangkat, alamat IP, dan informasi perangkat untuk menampilkan dan mengukur iklan. Kamu bisa mereset atau menonaktifkan personalisasi iklan di pengaturan Google perangkat.</li>
+</ul>
+
+<h3>4. Berbagi data</h3>
+<p>Kami <strong>tidak menjual</strong> data kamu. Data hanya diproses oleh penyedia layanan berikut untuk menjalankan aplikasi: Google Firebase (login, database, notifikasi, analitik) dan Google AdMob (iklan). Lihat <a href="https://policies.google.com/privacy" rel="noopener">Kebijakan Privasi Google</a>.</p>
+
+<h3>5. Keamanan</h3>
+<p>Data dikirim melalui koneksi terenkripsi (HTTPS). Aturan akses database membatasi agar setiap akun hanya bisa membaca dan mengubah datanya sendiri.</p>
+
+<h3>6. Penyimpanan dan penghapusan data</h3>
+<div class="box">
+  <p><strong>Hapus akun dari aplikasi:</strong> buka <em>Saya &rarr; Hapus akun</em>. Ini menghapus secara permanen akun login, data akun di server (resume tersinkron, poin, token notifikasi), serta resume milik akun itu di perangkat. Tindakan ini tidak bisa dibatalkan.</p>
+  <p><strong>Tanpa aplikasi:</strong> kirim email ke <a href="mailto:{{contactEmail}}?subject=Hapus%20akun%20ResumeQ">{{contactEmail}}</a> dengan judul "Hapus akun ResumeQ" dari alamat email akun Google kamu. Kami memproses permintaan dalam 30 hari.</p>
+</div>
+<p><strong>Catatan setelah penghapusan:</strong> ketika akun dihapus, kami menyimpan satu catatan kecil berisi alamat email kamu dan tanggal penghapusan. Catatan ini dipakai untuk dua hal: (1) mencegah akun yang sama dibuat ulang selama 3 bulan setelah penghapusan, dan (2) memastikan bonus poin pertama tidak diberikan lagi pada pendaftaran berikutnya dengan email yang sama. Catatan ini tidak berisi resume, foto, maupun poin kamu.</p>
+<p>Data akun disimpan selama akun aktif. Resume yang tidak disinkronkan hanya ada di perangkat dan terhapus saat aplikasi di-uninstall. Data analitik disimpan sesuai pengaturan retensi Firebase Analytics (maksimal 14 bulan).</p>
+
+<h3>7. Anak-anak</h3>
+<p>ResumeQ ditujukan untuk pengguna berusia 13 tahun ke atas dan tidak sengaja mengumpulkan data anak di bawah usia tersebut.</p>
+
+<h3>8. Perubahan kebijakan</h3>
+<p>Kebijakan ini dapat diperbarui. Tanggal berlaku di atas akan diubah setiap ada perubahan.</p>
+
+<h3>9. Kontak</h3>
+<p>Pertanyaan tentang privasi: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

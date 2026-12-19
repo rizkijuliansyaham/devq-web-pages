@@ -1,0 +1,46 @@
+<h2>Summary</h2>
+<div class="card">
+  QBoard is an Android keyboard with a local clipboard history. Your clipboard history
+  stays <strong>entirely on your device</strong>. Clipboard content is
+  <strong>never uploaded</strong> to our servers or to third parties, and QBoard
+  <strong>never records what you type</strong>.
+</div>
+
+<h2>1. Clipboard Content</h2>
+<ul>
+  <li>While QBoard is your active keyboard, it reads the system clipboard to save newly copied text into your local history. When the QBoard app is opened, the clipboard is also read to save the latest text if it is not in the history yet. The clipboard is not read by a background service or overlay.</li>
+  <li>Text is stored in a local database in the app's private storage. Android auto backup is turned off, so the history is not copied to cloud backups or device transfer.</li>
+  <li>Items that look secret (OTP codes, card numbers, tokens, passwords) are recognized on the device and masked in the panel. This runs locally and sends nothing.</li>
+  <li>The history is limited to 200 unpinned items; older items are deleted automatically once the limit is exceeded. Items you pin are never removed automatically. Identical text is not duplicated, it is only moved to the top.</li>
+  <li>You can edit an item's content and label, pin items, pause clipboard capture, delete one item, clear the whole history, or uninstall the app to remove the data permanently. Keyboard settings (haptics, panel style, language, recent emoji) are also stored only on your device.</li>
+</ul>
+
+<h2>2. Typing Data</h2>
+<ul>
+  <li>QBoard <strong>never records, stores, logs, or sends</strong> what you type, including passwords or any other field content.</li>
+  <li>QBoard only uses Android's standard input connection to type characters and paste the item you choose into the active field.</li>
+  <li>There is no word suggestion, autocorrect, or other feature that sends your typing to a server.</li>
+</ul>
+
+<h2>3. Permissions Used</h2>
+<ul>
+  <li><strong>Keyboard permission (Input Method)</strong> is granted when you choose QBoard in Android keyboard settings. It is required for QBoard to appear as a keyboard and paste text into the active field.</li>
+  <li><strong>Internet</strong> for ads, minimum version check, and Firebase features.</li>
+  <li><strong>Vibrate</strong> for keyboard key feedback.</li>
+  <li><strong>No</strong> accessibility service, display over other apps, foreground service, notification, biometric, location, camera, or microphone permission.</li>
+</ul>
+
+<h2>4. Data Collected by Third-Party Services</h2>
+<ul>
+  <li><strong>Google AdMob</strong> serves ads on app screens (never on the keyboard or clipboard panel) and may use the device advertising ID, IP address and ad interaction data. Ad formats used: App Open, native, interstitial, and optional rewarded ads for a temporary ad-free mode. Consent is managed through the UMP form (<em>Privacy Options</em> in Settings when available).</li>
+  <li><strong>Ad-free mode</strong>: after watching a rewarded ad, the expiry time is stored locally on your device. When offline, the app may show promotions for our own apps (the catalog is fetched through Firebase Remote Config and cached locally), without personal tracking.</li>
+  <li><strong>Firebase Analytics</strong> records an app-open event with an anonymous installation ID, device model, OS version and app version for anonymous statistics. This feature is only active when enabled in release builds.</li>
+  <li><strong>Firebase Remote Config and Cloud Messaging</strong> for the minimum version check, the offline promotion catalog, and topic subscriptions for announcements/updates (no extra notification permission and never any clipboard content).</li>
+  <li><strong>Google Play</strong> for In-App Update and In-App Review.</li>
+</ul>
+
+<h2>5. Children</h2>
+<p>QBoard is not directed at children under 13 and does not knowingly collect personal data from children.</p>
+
+<h2>6. Contact</h2>
+<p>Privacy questions: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

@@ -1,0 +1,52 @@
+<h2>1. Pendahuluan</h2>
+<p>Qamera ("Aplikasi") adalah aplikasi kamera dan kontrol kamera jarak jauh (<em>Host &amp; Remote Live View</em>) antar-perangkat melalui jaringan lokal (Wi-Fi / Hotspot) tanpa memerlukan server eksternal, yang dikembangkan oleh <strong>devQ</strong> ("kami"). Kebijakan Privasi ini menjelaskan informasi apa yang diproses saat kamu menggunakan Aplikasi, untuk apa informasi itu digunakan, dan pilihan yang kamu miliki. Dengan menggunakan Aplikasi, kamu menyetujui kebijakan ini.</p>
+
+<h2>2. Ringkasan</h2>
+<ul>
+  <li>Aplikasi tidak memerlukan akun atau login.</li>
+  <li>Kami tidak meminta nama, email, nomor telepon, atau identitas pribadi lainnya untuk memakai Aplikasi.</li>
+  <li>Streaming <em>Live View</em>, QR pairing, dan perintah kontrol kamera berjalan <strong>langsung antar perangkat di jaringan lokalmu</strong> dan <strong>tidak pernah</strong> dikirim atau disimpan di server kami.</li>
+  <li>Foto dan video yang kamu ambil disimpan langsung di penyimpanan/Galeri perangkatmu.</li>
+  <li>Aplikasi menampilkan iklan dari pihak ketiga (<strong>Google AdMob</strong>) dan menggunakan <strong>Firebase Analytics</strong>, <strong>Firebase Remote Config</strong>, serta <strong>Google Play In-App Review</strong> saat perangkat terhubung ke internet (lihat bagian 5).</li>
+  <li>Kami tidak menjual data pribadimu.</li>
+</ul>
+
+<h2>3. Informasi yang Diproses</h2>
+<p><strong>Data kamera &amp; koneksi lokal.</strong> Saat kamu mengaktifkan mode <em>Host QR</em> atau <em>Remote</em>, Aplikasi membuka koneksi WebSocket dan siaran penemuan perangkat (UDP) hanya di jaringan lokal (Hotspot atau Wi-Fi yang sama) dengan token PIN sementara. Aliran video pratinjau (<em>Live View</em>) hanya diteruskan ke perangkat Remote yang kamu hubungkan secara lokal dan tidak pernah diunggah ke internet.</p>
+<p><strong>Data yang tersimpan di perangkatmu.</strong> Aplikasi menyimpan preferensi pengaturan secara lokal (pilihan bahasa dan tema tampilan), ID instalasi anonim (UUID acak untuk analitik aplikasi yang terhapus saat aplikasi di-uninstall), serta foto/video hasil jepretan di Galeri perangkatmu.</p>
+<p><strong>Data yang diproses oleh pihak ketiga.</strong> Saat perangkat terhubung ke internet, layanan Google yang tertanam di Aplikasi dapat memproses data teknis perangkat seperti Advertising ID, alamat IP, merek/model perangkat, versi OS, dan versi aplikasi (lihat bagian 5).</p>
+
+<h2>4. Izin Aplikasi dan Penggunaannya</h2>
+<ul>
+  <li><strong>Kamera (<code>CAMERA</code>)</strong> — diperlukan untuk menampilkan pratinjau kamera, mengambil foto, merekam video, serta memindai QR Code saat menghubungkan HP Remote ke HP Host.</li>
+  <li><strong>Mikrofon (<code>RECORD_AUDIO</code>)</strong> — diperlukan untuk merekam suara saat kamu merekam video.</li>
+  <li><strong>Jaringan Lokal &amp; Wi-Fi (<code>ACCESS_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>)</strong> — digunakan untuk mendeteksi alamat IP lokal perangkat dan menemukan perangkat Qamera Host di sekitar pada jaringan Hotspot/Wi-Fi yang sama tanpa internet.</li>
+  <li><strong>Penyimpanan (<code>WRITE_EXTERNAL_STORAGE</code> khusus Android 9 ke bawah)</strong> — digunakan untuk menyimpan foto dan video hasil tangkapan ke Galeri perangkat. Pada Android 10 ke atas, penyimpanan menggunakan <code>MediaStore</code> tanpa memerlukan izin akses baca seluruh galeri.</li>
+  <li><strong>Internet (<code>INTERNET</code>)</strong> — digunakan hanya untuk memuat iklan Google AdMob, mengirim event buka aplikasi anonim (<code>open_qamera</code>) ke Firebase Analytics, memeriksa versi minimum aplikasi via Firebase Remote Config, dan memfasilitasi ulasan Google Play. Fitur utama kamera dan remote tetap berfungsi tanpa internet.</li>
+</ul>
+<p>Aplikasi tidak mengakses kontak, lokasi GPS, riwayat panggilan, maupun pesanmu.</p>
+
+<h2>5. Iklan dan Layanan Pihak Ketiga</h2>
+<p>Untuk mendukung pengembangan dan pemeliharaan Aplikasi, Qamera menggunakan layanan pihak ketiga berikut:</p>
+<ul>
+  <li><strong>Google AdMob</strong> — menampilkan iklan (termasuk iklan pembuka aplikasi/<em>App Open</em>, <em>Banner</em>, serta iklan video berbonus/<em>Rewarded</em> pada tombol "Support devQ").</li>
+  <li><strong>Firebase Analytics</strong> — mencatat event pembukaan aplikasi (<code>open_qamera</code>) menggunakan UUID instalasi anonim, merek/model perangkat, versi OS, dan versi aplikasi tanpa pengenal perangkat keras permanen (tanpa IMEI/Android ID).</li>
+  <li><strong>Firebase Remote Config &amp; Google Play In-App Update</strong> — memeriksa apakah versi aplikasi yang terpasang masih didukung atau memerlukan pembaruan.</li>
+  <li><strong>Google Play In-App Review</strong> — memfasilitasi pemberian rating dan ulasan aplikasi melalui layanan resmi Google Play.</li>
+</ul>
+<div class="card">
+  <p style="margin:0 0 6px;"><strong>Tautan Kebijakan Google:</strong></p>
+  <ul style="margin:0;">
+    <li>Kebijakan Privasi Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+    <li>Cara Google menggunakan data dari aplikasi mitra: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a></li>
+  </ul>
+</div>
+
+<h2>6. Privasi Anak</h2>
+<p>Aplikasi ini tidak ditujukan untuk anak-anak di bawah usia 13 tahun dan kami tidak dengan sengaja mengumpulkan informasi pribadi dari anak-anak.</p>
+
+<h2>7. Perubahan Kebijakan Privasi</h2>
+<p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Perubahan akan ditampilkan pada halaman ini dengan memperbarui tanggal di bagian atas.</p>
+
+<h2>8. Hubungi Kami</h2>
+<p>Jika kamu memiliki pertanyaan atau permintaan terkait Kebijakan Privasi ini, hubungi kami di: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devq.my.id/devq-web-pages/sitemap.xml
