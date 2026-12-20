@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes" />
+  <title>Qarib · Google Drive Picker</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      touch-action: pan-x pan-y pinch-zoom;
+      background: #0F292E;
+      color: #E2E8F0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    #status {
+      font-size: 14px;
+      opacity: 0.9;
+      max-width: 320px;
+      line-height: 1.5;
+    }
+    #returnBtn {
+      display: none;
+      background: #2DD4BF;
+      color: #0F292E;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    /* Paksa dialog Google Picker tampil full-screen mobile (bukan popup desktop 1051px) */
+    .picker-dialog {
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: 100vw !important;
+      max-height: 100dvh !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .picker-dialog-content {
+      width: 100% !important;
+      height: 100% !important;
+      overflow: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .picker-dialog-content iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: none !important;
+    }
+    /* Floating Zoom Controls (selalu di atas Google Picker, tidak menutupi tombol Select/Cancel) */
+    #zoomControls {
+      display: none;
+      position: fixed;
+      right: 14px;
+      bottom: 72px;
+      z-index: 2147483647;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 41, 46, 0.92);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #zoomControls button {
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #zoomControls button:active {
+      background: rgba(45, 212, 191, 0.25);
+    }
+    #zoomControls button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    #zoomResetBtn {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      min-width: 48px !important;
+      color: #2DD4BF !important;
+    }
+  </style>
+  <script src="https://apis.google.com/js/api.js"></script>
+  <link rel="canonical" href="https://devq.my.id/devq-web-pages/qarib-drive-picker.html" />
+</head>
+<body>
+  <div id="status">Opening Google Drive Picker...</div>
+  <a id="returnBtn" href="qarib://picker?action=cancel">Return to Qarib</a>
+
+  <div id="zoomControls" aria-label="Zoom controls">
+    <button id="zoomOutBtn" type="button" title="Zoom out">−</button>
+    <button id="zoomResetBtn" type="button" title="Reset zoom">100%</button>
+    <button id="zoomInBtn" type="button" title="Zoom in">+</button>
+  </div>
+
+  <script>
+    const MIN_ZOOM = 0.7;
+    const MAX_ZOOM = 2.2;
+    const ZOOM_STEP = 0.15;
+    let currentZoom = 1.0;
+
+    function updateZoomButtons() {
+      const controls = document.getElementById('zoomControls');
+      const resetBtn = document.getElementById('zoomResetBtn');
+      const outBtn = document.getElementById('zoomOutBtn');
+      const inBtn = document.getElementById('zoomInBtn');
+      const iframe = document.querySelector('.picker-dialog-content iframe');
+
+      if (!iframe) return;
+      controls.style.display = 'flex';
+      resetBtn.textContent = Math.round(currentZoom * 100) + '%';
+      outBtn.disabled = currentZoom <= MIN_ZOOM + 0.01;
+      inBtn.disabled = currentZoom >= MAX_ZOOM - 0.01;
+    }
+
+    function applyPickerZoom() {
+      const iframe = document.querySelector('.picker-dialog-content iframe');
+      if (!iframe) return;
+      updateZoomButtons();
+
+      if (Math.abs(currentZoom - 1.0) < 0.01) {
+        iframe.style.zoom = '';
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        return;
+      }
+
+      // Gunakan CSS zoom bawaan Chromium agar teks & tombol Picker ikut membesar
+      // tanpa memicu blank layer pada cross-origin iframe di Android Chrome.
+      iframe.style.zoom = String(currentZoom);
+      if (currentZoom < 1.0) {
+        const pct = Math.round(100 / currentZoom) + '%';
+        iframe.style.width = pct;
+        iframe.style.height = pct;
+      } else {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+      }
+    }
+
+    function setupZoomButtons() {
+      document.getElementById('zoomOutBtn').addEventListener('click', function () {
+        currentZoom = Math.max(MIN_ZOOM, Math.round((currentZoom - ZOOM_STEP) * 100) / 100);
+        applyPickerZoom();
+      });
+      document.getElementById('zoomInBtn').addEventListener('click', function () {
+        currentZoom = Math.min(MAX_ZOOM, Math.round((currentZoom + ZOOM_STEP) * 100) / 100);
+        applyPickerZoom();
+      });
+      document.getElementById('zoomResetBtn').addEventListener('click', function () {
+        currentZoom = 1.0;
+        applyPickerZoom();
+      });
+    }
+    const STORAGE_KEY = 'qarib_picker_cfg';
+
+    function readHashParams() {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (hash) {
+        const params = new URLSearchParams(hash);
+        const cfg = {
+          token: params.get('token') || '',
+          apiKey: params.get('apiKey') || '',
+          appId: params.get('appId') || '',
+          mode: params.get('mode') || 'all',
+          target: params.get('target') || 'gallery',
+        };
+        if (cfg.token && cfg.apiKey && cfg.appId) {
+          try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+          } catch (_) {}
+          return cfg;
+        }
+      }
+      try {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (_) {}
+      return { token: '', apiKey: '', appId: '', mode: 'all', target: 'gallery' };
+    }
+
+    function buildAppDeepLink(action, target, ids) {
+      const qs = new URLSearchParams();
+      qs.set('action', action);
+      if (target) qs.set('target', target);
+      if (ids && ids.length > 0) qs.set('ids', ids.join(','));
+      const query = qs.toString();
+
+      const isAndroid = /Android/i.test(navigator.userAgent || '');
+      if (isAndroid) {
+        return 'intent://picker?' + query + '#Intent;scheme=qarib;package=com.devq.qarib_family_drive;end';
+      }
+      return 'qarib://picker?' + query;
+    }
+
+    function returnToApp(action, target, ids) {
+      const deepLink = buildAppDeepLink(action, target, ids);
+
+      const controls = document.getElementById('zoomControls');
+      if (controls) controls.style.display = 'none';
+
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+
+      const btn = document.getElementById('returnBtn');
+      btn.href = deepLink;
+      btn.textContent = (action === 'picked' && ids && ids.length > 0)
+        ? 'Import ' + ids.length + ' item(s) to Qarib'
+        : 'Return to Qarib';
+      btn.style.display = 'inline-block';
+
+      window.location.href = deepLink;
+    }
+
+    function launchPicker(config) {
+      const statusEl = document.getElementById('status');
+      if (!config.token || !config.apiKey || !config.appId) {
+        statusEl.textContent = 'Open this page from the Qarib app to import files from Google Drive.';
+        return;
+      }
+
+      if (!window.gapi) {
+        statusEl.textContent = 'Failed to load Google Picker API.';
+        return;
+      }
+
+      gapi.load('picker', {
+        callback: function () {
+          try {
+            const isMedia = config.mode === 'media';
+            const view = new google.picker.DocsView(
+              isMedia
+                ? google.picker.ViewId.DOCS_IMAGES_AND_VIDEOS
+                : google.picker.ViewId.DOCS
+            );
+            view.setIncludeFolders(true);
+            view.setSelectFolderEnabled(true);
+            // Gunakan LIST agar tidak mengecil menjadi 5 kolom desktop di layar HP.
+            view.setMode(google.picker.DocsViewMode.LIST);
+
+            const foldersView = new google.picker.DocsView(google.picker.ViewId.FOLDERS);
+            foldersView.setIncludeFolders(true);
+            foldersView.setSelectFolderEnabled(true);
+            foldersView.setMode(google.picker.DocsViewMode.LIST);
+
+            const width = Math.max(window.innerWidth || 360, 320);
+            const height = Math.max(window.innerHeight || 640, 480);
+
+            const picker = new google.picker.PickerBuilder()
+              .enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
+              .setSize(width, height)
+              .setOAuthToken(config.token)
+              .setDeveloperKey(config.apiKey)
+              .setAppId(config.appId)
+              .addView(view)
+              .addView(foldersView)
+              .setOrigin(window.location.origin)
+              .setCallback(function (data) {
+                if (data.action === google.picker.Action.PICKED) {
+                  const ids = (data.docs || [])
+                    .map(function (doc) { return doc.id || ''; })
+                    .filter(Boolean);
+                  statusEl.textContent = 'Importing ' + ids.length + ' item(s) to Qarib...';
+                  returnToApp('picked', config.target, ids);
+                } else if (data.action === google.picker.Action.CANCEL) {
+                  statusEl.textContent = 'Cancelled. Returning to Qarib...';
+                  returnToApp('cancel', config.target, []);
+                }
+              })
+              .build();
+
+            picker.setVisible(true);
+            statusEl.textContent = '';
+            setTimeout(updateZoomButtons, 300);
+            setTimeout(updateZoomButtons, 1000);
+          } catch (err) {
+            statusEl.textContent = String(err);
+          }
+        },
+      });
+    }
+
+    window.addEventListener('load', function () {
+      setupZoomButtons();
+      const config = readHashParams();
+      if (window.location.hash && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      launchPicker(config);
+    });
+  </script>
+</body>
+</html>

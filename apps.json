@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "devQ Web Pages",
-    "tagline": "Kebijakan Privasi & Syarat Ketentuan aplikasi devQ",
+    "tagline": "Kebijakan privasi, syarat ketentuan & halaman web aplikasi devQ",
     "baseUrl": "https://devq.my.id/devq-web-pages",
     "developer": "devQ",
     "contactEmail": "qj.fdevs@gmail.com",
@@ -66,6 +66,38 @@
       "packageId": "com.devq.qarib_family_drive",
       "updated": "2026-12-08",
       "theme": "qarib"
+    },
+    {
+      "slug": "qarib-app",
+      "type": "page",
+      "app": "Qarib",
+      "packageId": "com.devq.qarib_family_drive",
+      "updated": "2026-12-08",
+      "theme": "qarib",
+      "source": "pages/qarib-app.html",
+      "label": "Landing Page"
+    },
+    {
+      "slug": "qarib-join",
+      "type": "page",
+      "app": "Qarib",
+      "packageId": "com.devq.qarib_family_drive",
+      "updated": "2026-12-07",
+      "theme": "qarib",
+      "source": "pages/qarib-join.html",
+      "label": "Halaman Gabung",
+      "sitemap": false
+    },
+    {
+      "slug": "qarib-drive-picker",
+      "type": "page",
+      "app": "Qarib",
+      "packageId": "com.devq.qarib_family_drive",
+      "updated": "2026-12-05",
+      "theme": "qarib",
+      "source": "pages/qarib-drive-picker.html",
+      "label": "Google Drive Picker",
+      "sitemap": false
     },
     {
       "slug": "qlipboard-privacy-policy",

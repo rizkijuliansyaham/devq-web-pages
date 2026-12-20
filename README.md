@@ -1,6 +1,7 @@
 # devQ Web Pages
 
-Satu repo untuk semua halaman legal (Kebijakan Privasi & Syarat Ketentuan) aplikasi devQ.
+Satu repo untuk semua halaman web devQ: Kebijakan Privasi, Syarat Ketentuan, landing page, dan
+halaman fungsional aplikasi.
 
 - **Route baru:** `/<slug>.html` (contoh: `/qarib-privacy-policy.html`)
 - **Route lama tetap hidup:** `/<slug>/` (contoh: `/qarib-privacy-policy/`) — di-generate sebagai alias
@@ -21,6 +22,7 @@ Satu repo untuk semua halaman legal (Kebijakan Privasi & Syarat Ketentuan) aplik
 apps.json                  # sumber nilai: site, themes, daftar halaman (app, package, tanggal, theme)
 content/<slug>.id.html     # isi kebijakan Bahasa Indonesia per halaman
 content/<slug>.en.html     # isi kebijakan English per halaman
+pages/<slug>.html          # halaman web mentah (landing page / endpoint fungsional, copy apa adanya)
 src/page.html              # template halaman legal (header, toggle bahasa, footer)
 src/hub.html               # template index.html (daftar semua halaman + search + copy URL)
 src/styles.css             # CSS bersama (theme warna di-inject dari apps.json)
@@ -107,6 +109,19 @@ terganti, atau teks draft (`support@example.com`, `TODO`, `Replace the email`, d
 | `foqus-privacy-policy` *(baru)* | foQus | `com.devq.focus_on_gaming_q` |
 | `qboard-privacy-policy` *(baru)* | QBoard | `com.devq.keyboard_clipboard_q` |
 | `usahaq-privacy-policy` *(baru)* | UsahaQ | `com.devq.usahaq_umkm_support` |
+
+### Halaman web non-legal (dari tracker `my_url`)
+
+| Slug | App | Jenis | Sumber |
+|---|---|---|---|
+| `qarib-app` | Qarib | Landing page | `pages/qarib-app.html` |
+| `qarib-join` | Qarib | Halaman gabung Space (fungsional, `noindex`) | `pages/qarib-join.html` |
+| `qarib-drive-picker` | Qarib | Google Drive Picker (fungsional) | `pages/qarib-drive-picker.html` |
+
+Halaman `page` disalin apa adanya dari `pages/`, hanya canonical + token `{{url:<slug>}}` /
+`{{contactEmail}}` yang diproses. `qarib-join` dan `qarib-drive-picker` sengaja tidak masuk
+`sitemap.xml` karena halaman fungsional. Link di `qarib-app` diarahkan ke route `.html` baru
+lewat token `{{url:...}}`.
 
 Belum dimigrasi: Leqo (`leqo-privacy-policy`) — konten kebijakan belum tersedia di repo lokal,
 tetapi `AppLinks.privacyPolicy` di aplikasi Leqo sudah mengarah ke

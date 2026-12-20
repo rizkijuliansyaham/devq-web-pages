@@ -45,7 +45,8 @@ const SLUG_RE = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/;
 const PACKAGE_RE = /^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const RESERVED_SLUGS = new Set(['index', 'sitemap', 'robots', 'content', 'src', 'apps', 'readme']);
+const RESERVED_SLUGS = new Set(['index', 'sitemap', 'robots', 'content', 'src', 'pages', 'apps', 'readme']);
+const PAGE_TYPES = new Set(['privacy', 'terms', 'page']);
 
 function readText(path) {
   return readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
@@ -97,6 +98,16 @@ function render(template, vars, context) {
   const leftover = output.match(/\{\{[A-Za-z0-9_]+\}\}/);
   if (leftover) fail(`${context}: placeholder tidak terganti ${leftover[0]}`);
   return output;
+}
+
+function fillRouteTokens(text, context) {
+  return text.replace(/\{\{url:([A-Za-z0-9-]+)\}\}/g, (_, slug) => {
+    if (!pagesValid.some((p) => p.slug === slug)) {
+      fail(`${context}: route {{url:${slug}}} tidak ada di apps.json`);
+      return '';
+    }
+    return `${site.baseUrl}/${slug}.html`;
+  });
 }
 
 function buildThemeCss(theme, name) {
@@ -180,7 +191,7 @@ for (const [index, raw] of pages.entries()) {
     if (p.type === 'privacy' && !p.slug.endsWith('-privacy-policy')) warn(`${label}: slug privacy biasanya berakhiran -privacy-policy`);
     if (p.type === 'terms' && !p.slug.endsWith('-terms-of-service')) warn(`${label}: slug terms biasanya berakhiran -terms-of-service`);
   }
-  if (p.type && !['privacy', 'terms'].includes(p.type)) fail(`${label}: type harus "privacy" atau "terms"`);
+  if (p.type && !PAGE_TYPES.has(p.type)) fail(`${label}: type harus "privacy", "terms", atau "page"`);
   if (p.packageId && !PACKAGE_RE.test(p.packageId)) fail(`${label}: packageId tidak valid: ${p.packageId}`);
   if (p.updated && !parseDate(p.updated)) fail(`${label}: updated harus format YYYY-MM-DD yang valid: ${p.updated}`);
   for (const key of ['dateLabelId', 'dateLabelEn']) {
@@ -189,10 +200,19 @@ for (const [index, raw] of pages.entries()) {
     }
   }
   if (p.theme && !themes[p.theme]) fail(`${label}: theme "${p.theme}" tidak ditemukan`);
-  for (const lang of ['id', 'en']) {
-    const contentPath = join(ROOT, 'content', `${p.slug}.${lang}.html`);
-    if (!existsSync(contentPath)) {
-      fail(`${label}: file konten tidak ditemukan: content/${p.slug}.${lang}.html`);
+  if (p.sitemap !== undefined && typeof p.sitemap !== 'boolean') fail(`${label}: sitemap harus boolean`);
+  if (p.type === 'page') {
+    if (!p.source || typeof p.source !== 'string') {
+      fail(`${label}: field "source" wajib diisi untuk type "page"`);
+    } else if (!existsSync(join(ROOT, p.source))) {
+      fail(`${label}: file sumber tidak ditemukan: ${p.source}`);
+    }
+  } else {
+    for (const lang of ['id', 'en']) {
+      const contentPath = join(ROOT, 'content', `${p.slug}.${lang}.html`);
+      if (!existsSync(contentPath)) {
+        fail(`${label}: file konten tidak ditemukan: content/${p.slug}.${lang}.html`);
+      }
     }
   }
   pagesValid.push(p);
@@ -215,9 +235,37 @@ const outputs = new Map(); // relative path -> content
 const manifestFiles = [];
 
 for (const p of pagesValid) {
+  const canonical = `${site.baseUrl}/${p.slug}.html`;
+
+  // Halaman web mentah (landing page / endpoint fungsional) — copy apa adanya,
+  // hanya token URL/email dan canonical yang di-inject.
+  if (p.type === 'page') {
+    let html = readText(join(ROOT, p.source));
+    html = fillRouteTokens(html, p.source);
+    html = render(
+      html,
+      {
+        baseUrl: site.baseUrl,
+        contactEmail: site.contactEmail,
+        canonical: escapeHtml(canonical),
+      },
+      p.source
+    );
+    if (!/rel="canonical"/i.test(html)) {
+      if (!/<\/head>/i.test(html)) fail(`${p.source}: tidak ada tag </head>`);
+      else html = html.replace(/<\/head>/i, `  <link rel="canonical" href="${escapeHtml(canonical)}" />\n</head>`);
+    }
+    if (/\{\{url:/.test(html)) fail(`${p.source}: placeholder route tidak terganti`);
+
+    outputs.set(`${p.slug}.html`, html);
+    manifestFiles.push(`${p.slug}.html`);
+    outputs.set(join(p.slug, 'index.html'), html);
+    manifestFiles.push(`${p.slug}/index.html`);
+    continue;
+  }
+
   const isTerms = p.type === 'terms';
   const theme = themes[p.theme];
-  const canonical = `${site.baseUrl}/${p.slug}.html`;
   const titleId = isTerms
     ? `Syarat & Ketentuan Layanan — ${p.app}`
     : `Kebijakan Privasi — ${p.app}`;
@@ -276,19 +324,25 @@ for (const p of pagesValid) {
 // Hub index.html
 // ---------------------------------------------------------------------------
 const sortedPages = [...pagesValid].sort((a, b) => {
+  const typeOrder = { privacy: 0, terms: 1, page: 2 };
   const byApp = a.app.localeCompare(b.app, 'en', { sensitivity: 'base' });
   if (byApp !== 0) return byApp;
-  return a.type.localeCompare(b.type) || a.slug.localeCompare(b.slug);
+  return (typeOrder[a.type] - typeOrder[b.type]) || a.slug.localeCompare(b.slug);
 });
 
 const cardsHtml = sortedPages
   .map((p) => {
     const isTerms = p.type === 'terms';
+    const isPage = p.type === 'page';
     const url = `${site.baseUrl}/${p.slug}.html`;
-    const badge = isTerms ? 'Syarat &amp; Ketentuan' : 'Kebijakan Privasi';
+    const badge = isPage
+      ? escapeHtml(p.label || 'Halaman Web')
+      : isTerms
+        ? 'Syarat &amp; Ketentuan'
+        : 'Kebijakan Privasi';
     const search = [
-      p.app, p.slug, p.packageId, p.type,
-      isTerms ? 'syarat ketentuan terms of service' : 'kebijakan privasi privacy policy',
+      p.app, p.slug, p.packageId, p.type, p.label || '',
+      isPage ? 'halaman web page' : isTerms ? 'syarat ketentuan terms of service' : 'kebijakan privasi privacy policy',
       formatDate(p.updated, 'id'), formatDate(p.updated, 'en'),
     ].join(' ').toLowerCase();
     return `      <article class="page-card" data-url="${escapeHtml(url)}" data-search="${escapeHtml(search)}">
@@ -337,9 +391,10 @@ manifestFiles.push('index.html');
 // ---------------------------------------------------------------------------
 // sitemap.xml, robots.txt, .nojekyll
 // ---------------------------------------------------------------------------
+const sitemapPages = pagesValid.filter((p) => p.sitemap !== false);
 const sitemapEntries = [
   `  <url>\n    <loc>${escapeHtml(site.baseUrl)}/</loc>\n    <lastmod>${latestDate}</lastmod>\n  </url>`,
-  ...pagesValid.map(
+  ...sitemapPages.map(
     (p) =>
       `  <url>\n    <loc>${escapeHtml(`${site.baseUrl}/${p.slug}.html`)}</loc>\n    <lastmod>${p.updated}</lastmod>\n  </url>`
   ),
@@ -418,7 +473,7 @@ for (const [rel, content] of outputs) {
 }
 writeFileSync(oldManifestPath, JSON.stringify(manifestFiles, null, 2) + '\n');
 
-console.log(`Build selesai: ${pagesValid.length} halaman legal + index.html`);
+console.log(`Build selesai: ${pagesValid.length} halaman + index.html`);
 console.log(`  - ${pagesValid.length} file <slug>.html`);
 console.log(`  - ${pagesValid.length} alias <slug>/index.html (route lama tetap hidup)`);
 console.log('  - index.html, sitemap.xml, robots.txt, .nojekyll');
