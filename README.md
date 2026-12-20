@@ -9,6 +9,15 @@ halaman fungsional aplikasi.
   Console / aplikasi tetap membuka halaman yang benar.
 - **Index semua halaman:** `/index.html` (pengganti tracker `devq-url`)
 
+## Standar & Checklist
+
+Repo ini adalah **sumber tunggal** privacy policy & terms untuk semua aplikasi devQ. Kewajiban ini tercatat di:
+
+- `new_base_project/docs/APP_STANDARDS_CHECKLIST.md` → **Group 5 — L. Kebijakan Privasi & Syarat Ketentuan Terpusat (`devq-web-pages`)**.
+- `new_base_project/docs/KIDS_APP_STANDARDS_CHECKLIST.md` → **Group K5 — J. Privasi Anak, Data Safety & Clean Transitive SDK**.
+- `game_q/docs/GAME_STANDARDS_CHECKLIST.md` → **Group G5 — I. Keamanan, Privasi & WebView Hardening**.
+- `new_base_project/.agents/rules/app-standards-matrix.md` → guardrail **Centralized Privacy Policy & Terms**.
+
 > Catatan deployment: `apps.json` → `site.baseUrl` saat ini diisi
 > `https://devq.my.id/devq-web-pages` (posisi repo sebagai project page di bawah custom domain
 > `devq.my.id` milik repo `rizkijuliansyaham.github.io`). Jika repo ini nanti dipasang di root domain
