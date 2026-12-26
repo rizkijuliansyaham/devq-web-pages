@@ -220,7 +220,7 @@
 
       const isAndroid = /Android/i.test(navigator.userAgent || '');
       if (isAndroid) {
-        return 'intent://picker?' + query + '#Intent;scheme=qarib;package=com.devq.qarib_family_drive;end';
+        return 'intent://picker?' + query + '#Intent;scheme=qarib;package=com.devq.qarib_shared_drive;end';
       }
       return 'qarib://picker?' + query;
     }

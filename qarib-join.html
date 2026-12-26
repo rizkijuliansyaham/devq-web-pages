@@ -133,7 +133,7 @@
     </div>
 
     <a id="btn-open" class="btn btn-primary" href="#">Buka di Qarib</a>
-    <a id="btn-store" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.devq.qarib_family_drive">Download Qarib di Google Play</a>
+    <a id="btn-store" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.devq.qarib_shared_drive">Download Qarib di Google Play</a>
     <button id="btn-copy" class="btn btn-secondary" type="button">Salin Kode Space</button>
 
     <div class="status" id="status"></div>
@@ -141,7 +141,7 @@
 
   <script>
     (function () {
-      var PKG = 'com.devq.qarib_family_drive';
+      var PKG = 'com.devq.qarib_shared_drive';
       var PLAY_URL = 'https://play.google.com/store/apps/details?id=' + PKG;
       var params = new URLSearchParams(window.location.search);
       var id = (params.get('id') || '').trim();
