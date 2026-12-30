@@ -133,8 +133,8 @@
       </div>
       <h1 data-lang="id">Kebijakan Privasi — VolQ</h1>
       <h1 data-lang="en">Privacy Policy — VolQ</h1>
-      <p class="muted" data-lang="id">Terakhir diperbarui: 15 November 2026</p>
-      <p class="muted" data-lang="en">Last updated: November 15, 2026</p>
+      <p class="muted" data-lang="id">Terakhir diperbarui: 21 Desember 2026</p>
+      <p class="muted" data-lang="en">Last updated: December 21, 2026</p>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="btn-id" type="button" class="active" onclick="setLang('id')">Bahasa Indonesia</button>
         <button id="btn-en" type="button" onclick="setLang('en')">English</button>
@@ -149,15 +149,15 @@
 <ul>
   <li>Aplikasi tidak memerlukan akun atau login.</li>
   <li>Kami tidak meminta nama, email, nomor telepon, atau identitas pribadi lain untuk memakai Aplikasi.</li>
-  <li>Aplikasi menampilkan iklan dari pihak ketiga (<strong>Google AdMob</strong>), yang dapat memproses data perangkat tertentu (lihat bagian 5).</li>
+  <li>Aplikasi versi gratis menampilkan iklan dari pihak ketiga (<strong>Google AdMob</strong>), yang dapat memproses data perangkat tertentu (lihat bagian 5). Pengguna <strong>VolQ Pro</strong> bebas iklan sepenuhnya.</li>
   <li>Izin notifikasi, tampil di atas aplikasi lain (<em>overlay</em>), dan akses Jangan Ganggu (<em>Do Not Disturb</em>) bersifat opsional dan hanya dipakai sesuai fitur yang kamu aktifkan.</li>
   <li>Kami tidak menjual data pribadimu.</li>
 </ul>
 
 <h2>3. Informasi yang Kami Kumpulkan</h2>
 <p><strong>Data yang kami kumpulkan sendiri.</strong> Kami tidak mengumpulkan atau menyimpan data pribadi pengguna di server milik kami. Karena tidak ada sistem login, kami tidak memiliki akun, profil, maupun riwayat pribadi pengguna.</p>
-<p><strong>Data yang tersimpan di perangkatmu.</strong> Aplikasi menyimpan preferensi pengaturan secara lokal di perangkatmu, termasuk pilihan bahasa, tema tampilan, status aktif notifikasi kontrol volume, status &amp; tipe tombol <em>overlay</em> (Panel VolQ atau Volume Android), saluran volume utama pilihan, serta level volume terakhir sebelum dibisukan (<em>mute</em>). Data ini hanya berada di perangkatmu dan terhapus saat Aplikasi di-uninstall atau datanya dibersihkan.</p>
-<p><strong>Data yang diproses oleh pihak ketiga.</strong> Layanan iklan yang tertanam di Aplikasi dapat mengumpulkan data secara otomatis, seperti ID iklan perangkat (Advertising ID), alamat IP, informasi perangkat dan sistem operasi, serta data interaksi dengan iklan (lihat bagian 5).</p>
+<p><strong>Data yang tersimpan di perangkatmu.</strong> Aplikasi menyimpan preferensi pengaturan secara lokal di perangkatmu, termasuk pilihan bahasa, tema tampilan, tema widget layar utama, status aktif notifikasi kontrol volume, status, tipe, ukuran &amp; opasitas tombol <em>overlay</em>, saluran volume utama pilihan, level volume terakhir sebelum dibisukan (<em>mute</em>), masa berlaku mode Bebas Iklan sementara, status lokal <strong>VolQ Pro</strong>, serta UUID acak per instalasi (non-identitas perangkat keras) untuk analitik dasar. Data ini hanya berada di perangkatmu dan terhapus saat Aplikasi di-uninstall atau datanya dibersihkan.</p>
+<p><strong>Data yang diproses oleh pihak ketiga.</strong> Layanan iklan, analitik, pembaruan, dan penagihan yang tertanam di Aplikasi dapat memproses data teknis perangkat secara otomatis, seperti ID iklan perangkat (Advertising ID, untuk pengguna gratis), alamat IP, merek/model perangkat, versi sistem operasi, data interaksi iklan, serta status transaksi Google Play (lihat bagian 5).</p>
 
 <h2>4. Izin Aplikasi dan Penggunaannya</h2>
 <ul>
@@ -165,15 +165,18 @@
   <li><strong>Tampil di Atas Aplikasi Lain (<code>SYSTEM_ALERT_WINDOW</code>) &amp; Layanan Latar Depan (<code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>)</strong> — opsional, hanya digunakan jika kamu mengaktifkan fitur <em>Tombol Volume Melayang (Overlay)</em> agar tombol bantu pengatur volume tetap tampil dan dapat digeser di atas layar aplikasi lain.</li>
   <li><strong>Akses Jangan Ganggu / Do Not Disturb (<code>ACCESS_NOTIFICATION_POLICY</code>)</strong> — opsional, diperlukan oleh sistem Android agar Aplikasi dapat mengubah mode dering perangkat ke mode <em>Diam (Silent)</em> atau kembali ke mode <em>Bunyi/Getar</em>.</li>
   <li><strong>Mulai Saat Perangkat Menyala (<code>RECEIVE_BOOT_COMPLETED</code>)</strong> — digunakan untuk memulihkan kembali notifikasi kontrol volume dan/atau tombol <em>overlay</em> sesuai pengaturan terakhir setelah perangkat dinyalakan ulang.</li>
-  <li><strong>Akses Internet (<code>INTERNET</code>) &amp; ID Iklan</strong> — digunakan untuk memuat dan menampilkan iklan melalui Google AdMob serta memfasilitasi fitur ulasan aplikasi di Google Play.</li>
+  <li><strong>Akses Internet (<code>INTERNET</code>) &amp; ID Iklan</strong> — digunakan untuk memuat dan menampilkan iklan melalui Google AdMob (versi gratis), memverifikasi pembelian Google Play Billing, memeriksa pembaruan aplikasi, serta memfasilitasi ulasan resmi Google Play.</li>
+  <li><strong>Pembelian Dalam Aplikasi (<code>com.android.vending.BILLING</code>)</strong> — digunakan untuk memproses dan memverifikasi pembelian sekali bayar <strong>VolQ Pro</strong> (serta pemulihan pembelian / sinkronisasi status refund) melalui Google Play Billing.</li>
 </ul>
 <p>Aplikasi tidak mengakses kontak, kamera, mikrofon (rekaman suara), lokasi GPS, galeri foto, maupun pesanmu.</p>
 
 <h2>5. Iklan dan Layanan Pihak Ketiga</h2>
-<p>Untuk mendukung pengembangan dan pemeliharaan Aplikasi, VolQ menggunakan layanan pihak ketiga berikut:</p>
+<p>Untuk mendukung pengembangan, pembaruan, dan pemeliharaan Aplikasi, VolQ menggunakan layanan pihak ketiga berikut:</p>
 <ul>
-  <li><strong>Google AdMob</strong> — menampilkan iklan (termasuk iklan pembuka aplikasi, banner, serta iklan berbonus/video dukungan). Layanan ini dapat menggunakan ID iklan perangkat dan informasi perangkat untuk menampilkan iklan, mengukur performanya, mencegah penipuan, dan, jika kamu mengizinkan, menampilkan iklan yang dipersonalisasi.</li>
-  <li><strong>Google Play In-App Review</strong> — memfasilitasi pemberian rating dan ulasan aplikasi langsung melalui layanan resmi Google Play.</li>
+  <li><strong>Google AdMob</strong> — menampilkan iklan pada versi gratis (<em>app open</em>, <em>native</em>, <em>interstitial</em>, <em>rewarded interstitial</em>, serta video berhadiah opsional untuk mode Bebas Iklan sementara). Layanan ini dapat menggunakan ID iklan perangkat dan informasi perangkat untuk menampilkan iklan, mengukur performanya, mencegah penipuan, dan, jika kamu mengizinkan, menampilkan iklan yang dipersonalisasi. Pengguna VolQ Pro tidak melihat iklan.</li>
+  <li><strong>Google Play Billing</strong> — memproses pembelian sekali bayar <strong>VolQ Pro</strong> secara aman melalui Google Play; kami tidak pernah melihat atau menyimpan data kartu kredit maupun metode pembayaranmu.</li>
+  <li><strong>Firebase (Remote Config, Analytics &amp; Cloud Messaging)</strong> — digunakan untuk konfigurasi pembaruan versi minimum, pengumpulan metrik pembukaan aplikasi secara anonim (UUID acak per instalasi + merek/model/versi OS &amp; versi app), serta langganan topik notifikasi pembaruan.</li>
+  <li><strong>Google Play In-App Update &amp; In-App Review</strong> — memeriksa pembaruan aplikasi dan memfasilitasi pemberian rating serta ulasan langsung melalui layanan resmi Google Play.</li>
 </ul>
 <ul>
   <li>Kebijakan Privasi Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
@@ -214,15 +217,15 @@
 <ul>
   <li>The App does not require an account or login.</li>
   <li>We do not ask for your name, email, phone number, or other personal identity to use the App.</li>
-  <li>The App displays ads from a third party (<strong>Google AdMob</strong>), which may process certain device data (see section 5).</li>
+  <li>The free version displays ads from a third party (<strong>Google AdMob</strong>), which may process certain device data (see section 5). <strong>VolQ Pro</strong> users enjoy a 100% ad-free experience.</li>
   <li>Notification, Display Over Other Apps (overlay), and Do Not Disturb permissions are optional and used only when you enable the corresponding features.</li>
   <li>We do not sell your personal data.</li>
 </ul>
 
 <h2>3. Information We Collect</h2>
 <p><strong>Data we collect ourselves.</strong> We do not collect or store personal user data on our own servers. Because there is no login system, we have no user accounts, profiles, or personal history.</p>
-<p><strong>Data stored on your device.</strong> The App stores your preferences locally on your device, including language, theme, ongoing volume notification toggle, floating overlay toggle &amp; button type (VolQ Panel or Android Volume), preferred primary audio stream, and previous volume levels before muting. This data stays on your device and is removed when you uninstall the App or clear its data.</p>
-<p><strong>Data processed by third parties.</strong> The advertising SDK integrated into the App may automatically collect data such as your device's Advertising ID, IP address, device and operating system information, and ad interaction events (see section 5).</p>
+<p><strong>Data stored on your device.</strong> The App stores your preferences locally on your device, including language, theme, home widget theme, ongoing volume notification toggle, floating overlay toggle, button type, size &amp; opacity, preferred primary audio stream, previous volume levels before muting, temporary Ad-Free timer, local <strong>VolQ Pro</strong> entitlement cache, and a random per-install UUID (non-hardware identifier) for basic analytics. This data stays on your device and is removed when you uninstall the App or clear its data.</p>
+<p><strong>Data processed by third parties.</strong> The advertising, analytics, update, and billing SDKs integrated into the App may automatically process technical device data such as your device's Advertising ID (for free-tier users), IP address, device brand/model, operating system version, ad interaction events, and Google Play purchase status (see section 5).</p>
 
 <h2>4. Permissions and How They Are Used</h2>
 <ul>
@@ -230,15 +233,18 @@
   <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>) &amp; Foreground Service (<code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>)</strong> — optional, used only when you enable the <em>Floating Volume Button (Overlay)</em> so the assistive volume button remains accessible over other apps.</li>
   <li><strong>Do Not Disturb Access (<code>ACCESS_NOTIFICATION_POLICY</code>)</strong> — optional, required by Android so the App can switch your device into or out of <em>Silent</em> mode.</li>
   <li><strong>Run at Startup (<code>RECEIVE_BOOT_COMPLETED</code>)</strong> — used to restore your volume control notification and/or floating overlay button after your device restarts, according to your saved preferences.</li>
-  <li><strong>Internet Access (<code>INTERNET</code>) &amp; Advertising ID</strong> — used to load and display ads via Google AdMob and support Google Play In-App Review.</li>
+  <li><strong>Internet Access (<code>INTERNET</code>) &amp; Advertising ID</strong> — used to load and display ads via Google AdMob (free tier), verify Google Play Billing purchases, check app updates, and support Google Play In-App Review.</li>
+  <li><strong>In-App Purchases (<code>com.android.vending.BILLING</code>)</strong> — used to process and verify one-time <strong>VolQ Pro</strong> purchases (as well as purchase restoration and refund status synchronization) via Google Play Billing.</li>
 </ul>
 <p>The App does not access your contacts, camera, microphone (audio recording), GPS location, photos, or messages.</p>
 
 <h2>5. Ads and Third-Party Services</h2>
-<p>To support the development and maintenance of the App, VolQ uses the following third-party services:</p>
+<p>To support the development, updates, and maintenance of the App, VolQ uses the following third-party services:</p>
 <ul>
-  <li><strong>Google AdMob</strong> — displays ads (including app open, banner, rewarded interstitial, and optional support rewarded video ads). This service may use your device's advertising ID and device information to serve ads, measure ad performance, prevent fraud, and, where permitted, show personalized ads.</li>
-  <li><strong>Google Play In-App Review</strong> — allows you to rate and review the App directly through Google Play.</li>
+  <li><strong>Google AdMob</strong> — displays ads on the free tier (app open, native, interstitial, rewarded interstitial, and optional rewarded video ads for temporary Ad-Free mode). This service may use your device's advertising ID and device information to serve ads, measure ad performance, prevent fraud, and, where permitted, show personalized ads. VolQ Pro users see no ads.</li>
+  <li><strong>Google Play Billing</strong> — securely processes one-time <strong>VolQ Pro</strong> purchases via Google Play; we never see or store your credit card or payment method details.</li>
+  <li><strong>Firebase (Remote Config, Analytics &amp; Cloud Messaging)</strong> — used for minimum-version update checks, anonymous app-open metrics (random per-install UUID + device brand/model/OS &amp; app version), and update notification topic subscriptions.</li>
+  <li><strong>Google Play In-App Update &amp; In-App Review</strong> — checks for app updates and allows you to rate and review the App directly through Google Play.</li>
 </ul>
 <ul>
   <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
