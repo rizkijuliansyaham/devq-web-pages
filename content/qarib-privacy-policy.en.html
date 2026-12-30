@@ -17,7 +17,7 @@
   <li><strong>100% Client-Side &amp; Zero-Storage Architecture:</strong> We do not operate any server that stores or processes your photos, videos, documents, album metadata, or Google Drive OAuth tokens. All files remain strictly inside your own Google Drive.</li>
   <li><strong>Google Drive Permissions (<code>drive</code> &amp; <code>drive.appdata</code>):</strong> The <code>drive</code> scope is required so members with different Google accounts can join and view shared Space folders (as <code>drive.file</code> restricts cross-account folder access), while <code>drive.appdata</code> stores only your own Active Devices list &amp; <em>Force Logout</em> state in a hidden app-private folder in your Drive. The App strictly operates on the Space folders you create or join.</li>
   <li><strong>No Data Selling or AI Training:</strong> We never sell, rent, profile, or use your Google Drive contents for advertising or AI/ML model training.</li>
-  <li><strong>Ads &amp; Qarib Pro:</strong> The free version displays third-party ads (<strong>Google AdMob</strong>). <strong>Qarib Pro</strong> users enjoy a 100% ad-free experience.</li>
+  <li><strong>100% Ad-Free:</strong> Qarib displays zero third-party ads and includes no advertising SDKs or Advertising ID tracking, for both free and <strong>Qarib Pro</strong> users.</li>
 </ul>
 
 <h2>3. Information We Process</h2>
@@ -27,7 +27,7 @@
 <p><strong>Local On-Device Data.</strong> The App stores local preferences (language, theme, gallery grid columns, per-album sort order, App Lock toggle, saved Space references, cached Pro entitlement), thumbnail cache, offline files you explicitly pin (Qarib Pro <em>Available Offline</em>), and temporary downloaded/shared files on your device. You can clear this data anytime via App/device settings or by uninstalling the App.</p>
 <p><strong>Stateless Push Notification Relay.</strong> When Space notifications are enabled and a member uploads new media/files, the App sends your Google Sign-In OIDC identity token (<code>idToken</code> — containing no Google Drive permissions) along with the Space folder ID to a stateless relay (Cloudflare Workers). The relay verifies Google's signature directly and enforces rate limiting to prevent abuse before forwarding the alert via Firebase Cloud Messaging to other members of that Space. This relay stores <strong>zero</strong> files, Drive contents, or Google Drive <code>accessToken</code> credentials.</p>
 <p><strong>Qarib Pro Entitlement Verification.</strong> In addition to Google Play Billing, when you sign in with Google, the App may send your Google Sign-In OIDC identity token (<code>idToken</code> — containing no Google Drive permissions) to Qarib's Cloudflare Workers endpoint solely to verify whether your account email has been granted promotional/tester Qarib Pro access. The server validates Google's signature directly and never receives your Drive <code>accessToken</code> or Drive contents.</p>
-<p><strong>Third-Party Technical Data.</strong> When connected to the internet, integrated Google services may process technical device information such as Advertising ID (free version), IP address, device model, OS version, and app version (see Section 6).</p>
+<p><strong>Third-Party Technical Data.</strong> When connected to the internet, integrated Google services may process technical device information such as IP address, device model, OS version, and app version (see Section 6).</p>
 
 <h2>4. Google API Services User Data Policy (Limited Use Disclosure)</h2>
 <div class="card">
@@ -36,7 +36,7 @@
 
 <h2>5. Device Permissions &amp; Why We Use Them</h2>
 <ul>
-  <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong> — required to communicate with Google Drive API, Google Sign-In, Google Play Billing, Firebase, and AdMob (free version).</li>
+  <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong> — required to communicate with Google Drive API, Google Sign-In, Google Play Billing, and Firebase.</li>
   <li><strong>Camera (<code>CAMERA</code>)</strong> — used to scan QR codes when joining a Space and to capture photos/videos for uploading.</li>
   <li><strong>Notifications &amp; Foreground Service (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>)</strong> — used to display real-time upload progress notifications and keep uploads reliable when the App is minimized.</li>
   <li><strong>Biometrics &amp; Screen Protection (<code>USE_BIOMETRIC</code>)</strong> — optional for <em>App Lock</em>. Fingerprint, Face ID, or PIN verification is handled entirely by Android/iOS; Qarib never accesses or stores your biometric data. While <em>App Lock</em> is enabled, Android enforces screen protection (<code>FLAG_SECURE</code>) to block screenshots and hide app contents from the <em>Recent Apps</em> switcher preview.</li>
@@ -46,7 +46,6 @@
 <h2>6. Third-Party Services</h2>
 <ul>
   <li><strong>Google Sign-In &amp; Google Drive API</strong> — Google account authentication and direct file storage/management inside your Google Drive.</li>
-  <li><strong>Google AdMob</strong> — serves ads (<em>App Open</em> and <em>Native Medium</em>) in the free version to support ongoing development. Disabled completely for Qarib Pro users.</li>
   <li><strong>Google Play Billing</strong> — securely handles <em>Qarib Pro</em> (Yearly / Lifetime) purchases via Google Play; we never receive or store your payment card details.</li>
   <li><strong>Firebase Analytics &amp; Firebase Remote Config</strong> — anonymous app usage metrics and minimum supported version checks.</li>
   <li><strong>Google Play In-App Update &amp; In-App Review</strong> — checks for app updates and facilitates official Google Play reviews.</li>
@@ -56,7 +55,6 @@
   <ul style="margin:0;">
     <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
     <li><a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a></li>
-    <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">How Google uses information from AdMob</a></li>
     <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy &amp; Security</a></li>
   </ul>
 </div>

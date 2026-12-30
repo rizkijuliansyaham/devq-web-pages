@@ -133,8 +133,8 @@
       </div>
       <h1 data-lang="id">Kebijakan Privasi — Qarib</h1>
       <h1 data-lang="en">Privacy Policy — Qarib</h1>
-      <p class="muted" data-lang="id">Terakhir diperbarui: 26 Desember 2026</p>
-      <p class="muted" data-lang="en">Last updated: December 26, 2026</p>
+      <p class="muted" data-lang="id">Terakhir diperbarui: 30 Desember 2026</p>
+      <p class="muted" data-lang="en">Last updated: December 30, 2026</p>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="btn-id" type="button" class="active" onclick="setLang('id')">Bahasa Indonesia</button>
         <button id="btn-en" type="button" onclick="setLang('en')">English</button>
@@ -161,7 +161,7 @@
   <li><strong>100% Client-Side &amp; Tanpa Server Penyimpanan (Zero-Storage):</strong> Kami tidak memiliki server yang menyimpan atau memproses foto, video, dokumen, metadata album, ataupun token Google Drive Anda. Seluruh data tersimpan langsung di Google Drive Anda sendiri.</li>
   <li><strong>Izin Google Drive (<code>drive</code> &amp; <code>drive.appdata</code>):</strong> Scope <code>drive</code> diperlukan agar anggota dengan akun Google berbeda dapat bergabung ke folder Space bersama (karena <code>drive.file</code> membatasi akses lintas akun), sedangkan <code>drive.appdata</code> digunakan khusus untuk menyimpan daftar perangkat aktif &amp; fitur <em>Force Logout</em> di folder konfigurasi tersembunyi akun Anda sendiri. Aplikasi hanya mengakses folder Space yang Anda buat atau hubungkan.</li>
   <li><strong>Tanpa Jual Data &amp; Tanpa Pelatihan AI:</strong> Kami tidak pernah menjual, menyewakan, memprofilkan, atau menggunakan data Google Drive Anda untuk iklan maupun pelatihan model AI/ML.</li>
-  <li><strong>Iklan &amp; Qarib Pro:</strong> Versi gratis menampilkan iklan pihak ketiga (<strong>Google AdMob</strong>). Pengguna <strong>Qarib Pro</strong> bebas iklan sepenuhnya.</li>
+  <li><strong>100% Bebas Iklan:</strong> Qarib tidak menampilkan iklan pihak ketiga dan tidak menyertakan SDK jaringan iklan maupun pelacak <em>Advertising ID</em>, baik pada versi gratis maupun <strong>Qarib Pro</strong>.</li>
 </ul>
 
 <h2>3. Informasi yang Diproses</h2>
@@ -171,7 +171,7 @@
 <p><strong>Data Lokal di Perangkat.</strong> Aplikasi menyimpan preferensi lokal (bahasa, tema, jumlah kolom galeri, urutan sortir per album, status kunci aplikasi, daftar Space tersimpan, status lokal Qarib Pro), cache thumbnail, file offline yang Anda pilih secara eksplisit (fitur <em>Available Offline</em> Qarib Pro), serta salinan sementara file yang Anda unduh/bagikan. Semua data lokal ini dapat dihapus kapan saja melalui Pengaturan Aplikasi/perangkat atau dengan meng-uninstall Aplikasi.</p>
 <p><strong>Relay Notifikasi Tanpa Penyimpanan (Stateless).</strong> Bila fitur notifikasi Space aktif, saat anggota mengunggah media/file baru, Aplikasi mengirimkan token identitas OIDC Google Sign-In (<code>idToken</code> — tanpa izin akses Google Drive) beserta ID folder Space ke relay <em>stateless</em> (Cloudflare Workers). Relay memverifikasi tanda tangan Google secara langsung, menerapkan pembatasan laju (<em>rate limiting</em>) untuk mencegah penyalahgunaan, lalu meneruskan sinyal notifikasi ke Firebase Cloud Messaging untuk memberi tahu anggota lain di Space yang sama. Relay ini <strong>tidak menyimpan</strong> file, daftar isi Drive, maupun <code>accessToken</code> Google Drive Anda.</p>
 <p><strong>Verifikasi Hak Akses Qarib Pro.</strong> Selain melalui Google Play Billing, saat Anda masuk dengan Google, Aplikasi dapat mengirimkan token identitas OIDC Google Sign-In (<code>idToken</code> — tanpa izin akses Google Drive) ke server Cloudflare Workers Qarib semata-mata untuk memeriksa apakah email akun Anda memiliki akses promo/tester Qarib Pro. Server memverifikasi tanda tangan Google secara langsung, hanya mencatat domain email secara agregat di log operasional, dan tidak pernah menerima <code>accessToken</code> maupun data Google Drive Anda.</p>
-<p><strong>Data Teknis Pihak Ketiga.</strong> Saat terhubung ke internet, layanan Google yang terintegrasi di Aplikasi dapat memproses data teknis perangkat seperti <em>Advertising ID</em> (untuk pengguna gratis), alamat IP, merek/model perangkat, versi OS, dan versi aplikasi (lihat Bagian 6).</p>
+<p><strong>Data Teknis Pihak Ketiga.</strong> Saat terhubung ke internet, layanan Google yang terintegrasi di Aplikasi dapat memproses data teknis perangkat seperti alamat IP, merek/model perangkat, versi OS, dan versi aplikasi (lihat Bagian 6).</p>
 
 <h2>4. Kepatuhan Google API Services User Data Policy (Limited Use)</h2>
 <div class="card">
@@ -180,7 +180,7 @@
 
 <h2>5. Izin Perangkat dan Penggunaannya</h2>
 <ul>
-  <li><strong>Internet &amp; Status Jaringan (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong> — diperlukan untuk berkomunikasi dengan Google Drive API, Google Sign-In, Google Play Billing, Firebase, serta memuat iklan AdMob (khusus versi gratis).</li>
+  <li><strong>Internet &amp; Status Jaringan (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong> — diperlukan untuk berkomunikasi dengan Google Drive API, Google Sign-In, Google Play Billing, dan Firebase.</li>
   <li><strong>Kamera (<code>CAMERA</code>)</strong> — digunakan untuk memindai QR Code saat bergabung ke Space dan mengambil foto/video baru untuk diunggah ke Space.</li>
   <li><strong>Notifikasi &amp; Layanan Latar Depan (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>)</strong> — digunakan untuk menampilkan progres unggahan file secara <em>real-time</em> dan menjaga proses unggahan tidak terputus saat Aplikasi di-minimize.</li>
   <li><strong>Biometrik &amp; Proteksi Layar (<code>USE_BIOMETRIC</code>)</strong> — opsional untuk fitur <em>App Lock</em>. Verifikasi sidik jari, Face ID, atau PIN diproses sepenuhnya oleh sistem operasi Android/iOS; Qarib tidak pernah membaca atau menyimpan data biometrik Anda. Saat <em>App Lock</em> aktif, Android menerapkan proteksi layar (<code>FLAG_SECURE</code>) untuk memblokir tangkapan layar serta menyembunyikan isi aplikasi di pratinjau <em>Recent Apps</em>.</li>
@@ -190,7 +190,6 @@
 <h2>6. Layanan Pihak Ketiga</h2>
 <ul>
   <li><strong>Google Sign-In &amp; Google Drive API</strong> — autentikasi akun Google dan penyimpanan/pengelolaan file langsung di Google Drive pengguna.</li>
-  <li><strong>Google AdMob</strong> — menampilkan iklan (<em>App Open</em> dan <em>Native Medium</em>) pada versi gratis untuk mendukung pengembangan Aplikasi. Pengguna Qarib Pro tidak melihat iklan.</li>
   <li><strong>Google Play Billing</strong> — memproses pembelian <em>Qarib Pro</em> (Tahunan / Lifetime) secara aman melalui Google Play; kami tidak menyimpan data kartu kredit atau pembayaran Anda.</li>
   <li><strong>Firebase Analytics &amp; Firebase Remote Config</strong> — mencatat statistik penggunaan dasar anonim dan konfigurasi versi minimum aplikasi.</li>
   <li><strong>Google Play In-App Update &amp; In-App Review</strong> — memeriksa pembaruan aplikasi dan memfasilitasi ulasan resmi Google Play.</li>
@@ -200,7 +199,6 @@
   <ul style="margin:0;">
     <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a></li>
     <li><a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a></li>
-    <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Cara Google menggunakan data iklan (AdMob)</a></li>
     <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privasi &amp; Keamanan Firebase</a></li>
   </ul>
 </div>
@@ -243,7 +241,7 @@
   <li><strong>100% Client-Side &amp; Zero-Storage Architecture:</strong> We do not operate any server that stores or processes your photos, videos, documents, album metadata, or Google Drive OAuth tokens. All files remain strictly inside your own Google Drive.</li>
   <li><strong>Google Drive Permissions (<code>drive</code> &amp; <code>drive.appdata</code>):</strong> The <code>drive</code> scope is required so members with different Google accounts can join and view shared Space folders (as <code>drive.file</code> restricts cross-account folder access), while <code>drive.appdata</code> stores only your own Active Devices list &amp; <em>Force Logout</em> state in a hidden app-private folder in your Drive. The App strictly operates on the Space folders you create or join.</li>
   <li><strong>No Data Selling or AI Training:</strong> We never sell, rent, profile, or use your Google Drive contents for advertising or AI/ML model training.</li>
-  <li><strong>Ads &amp; Qarib Pro:</strong> The free version displays third-party ads (<strong>Google AdMob</strong>). <strong>Qarib Pro</strong> users enjoy a 100% ad-free experience.</li>
+  <li><strong>100% Ad-Free:</strong> Qarib displays zero third-party ads and includes no advertising SDKs or Advertising ID tracking, for both free and <strong>Qarib Pro</strong> users.</li>
 </ul>
 
 <h2>3. Information We Process</h2>
@@ -253,7 +251,7 @@
 <p><strong>Local On-Device Data.</strong> The App stores local preferences (language, theme, gallery grid columns, per-album sort order, App Lock toggle, saved Space references, cached Pro entitlement), thumbnail cache, offline files you explicitly pin (Qarib Pro <em>Available Offline</em>), and temporary downloaded/shared files on your device. You can clear this data anytime via App/device settings or by uninstalling the App.</p>
 <p><strong>Stateless Push Notification Relay.</strong> When Space notifications are enabled and a member uploads new media/files, the App sends your Google Sign-In OIDC identity token (<code>idToken</code> — containing no Google Drive permissions) along with the Space folder ID to a stateless relay (Cloudflare Workers). The relay verifies Google's signature directly and enforces rate limiting to prevent abuse before forwarding the alert via Firebase Cloud Messaging to other members of that Space. This relay stores <strong>zero</strong> files, Drive contents, or Google Drive <code>accessToken</code> credentials.</p>
 <p><strong>Qarib Pro Entitlement Verification.</strong> In addition to Google Play Billing, when you sign in with Google, the App may send your Google Sign-In OIDC identity token (<code>idToken</code> — containing no Google Drive permissions) to Qarib's Cloudflare Workers endpoint solely to verify whether your account email has been granted promotional/tester Qarib Pro access. The server validates Google's signature directly and never receives your Drive <code>accessToken</code> or Drive contents.</p>
-<p><strong>Third-Party Technical Data.</strong> When connected to the internet, integrated Google services may process technical device information such as Advertising ID (free version), IP address, device model, OS version, and app version (see Section 6).</p>
+<p><strong>Third-Party Technical Data.</strong> When connected to the internet, integrated Google services may process technical device information such as IP address, device model, OS version, and app version (see Section 6).</p>
 
 <h2>4. Google API Services User Data Policy (Limited Use Disclosure)</h2>
 <div class="card">
@@ -262,7 +260,7 @@
 
 <h2>5. Device Permissions &amp; Why We Use Them</h2>
 <ul>
-  <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong> — required to communicate with Google Drive API, Google Sign-In, Google Play Billing, Firebase, and AdMob (free version).</li>
+  <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong> — required to communicate with Google Drive API, Google Sign-In, Google Play Billing, and Firebase.</li>
   <li><strong>Camera (<code>CAMERA</code>)</strong> — used to scan QR codes when joining a Space and to capture photos/videos for uploading.</li>
   <li><strong>Notifications &amp; Foreground Service (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>)</strong> — used to display real-time upload progress notifications and keep uploads reliable when the App is minimized.</li>
   <li><strong>Biometrics &amp; Screen Protection (<code>USE_BIOMETRIC</code>)</strong> — optional for <em>App Lock</em>. Fingerprint, Face ID, or PIN verification is handled entirely by Android/iOS; Qarib never accesses or stores your biometric data. While <em>App Lock</em> is enabled, Android enforces screen protection (<code>FLAG_SECURE</code>) to block screenshots and hide app contents from the <em>Recent Apps</em> switcher preview.</li>
@@ -272,7 +270,6 @@
 <h2>6. Third-Party Services</h2>
 <ul>
   <li><strong>Google Sign-In &amp; Google Drive API</strong> — Google account authentication and direct file storage/management inside your Google Drive.</li>
-  <li><strong>Google AdMob</strong> — serves ads (<em>App Open</em> and <em>Native Medium</em>) in the free version to support ongoing development. Disabled completely for Qarib Pro users.</li>
   <li><strong>Google Play Billing</strong> — securely handles <em>Qarib Pro</em> (Yearly / Lifetime) purchases via Google Play; we never receive or store your payment card details.</li>
   <li><strong>Firebase Analytics &amp; Firebase Remote Config</strong> — anonymous app usage metrics and minimum supported version checks.</li>
   <li><strong>Google Play In-App Update &amp; In-App Review</strong> — checks for app updates and facilitates official Google Play reviews.</li>
@@ -282,7 +279,6 @@
   <ul style="margin:0;">
     <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
     <li><a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a></li>
-    <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">How Google uses information from AdMob</a></li>
     <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy &amp; Security</a></li>
   </ul>
 </div>
