@@ -89,17 +89,6 @@
       "sitemap": false
     },
     {
-      "slug": "qarib-drive-picker",
-      "type": "page",
-      "app": "Qarib",
-      "packageId": "com.devq.qarib_shared_drive",
-      "updated": "2026-12-26",
-      "theme": "qarib",
-      "source": "pages/qarib-drive-picker.html",
-      "label": "Google Drive Picker",
-      "sitemap": false
-    },
-    {
       "slug": "qlipboard-privacy-policy",
       "type": "privacy",
       "app": "QlipBoard",

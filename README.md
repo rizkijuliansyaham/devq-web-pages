@@ -23,7 +23,7 @@ Repo ini adalah **sumber tunggal** privacy policy & terms untuk semua aplikasi d
 > `devq.my.id` milik repo `rizkijuliansyaham.github.io`). Jika repo ini nanti dipasang di root domain
 > (`https://devq.my.id/`), ubah `site.baseUrl` menjadi `https://devq.my.id` lalu jalankan
 > `npm run build` lagi. Jangan pasang CNAME di repo ini tanpa memindahkan juga `app-ads.txt`,
-> portfolio, `qarib-join`, `qarib-drive-picker`, dan `qamera-web` yang saat ini memakai root domain.
+> portfolio, `qarib-join`, dan `qamera-web` yang saat ini memakai root domain.
 
 ## Struktur
 
@@ -125,10 +125,9 @@ terganti, atau teks draft (`support@example.com`, `TODO`, `Replace the email`, d
 |---|---|---|---|
 | `qarib-app` | Qarib | Landing page | `pages/qarib-app.html` |
 | `qarib-join` | Qarib | Halaman gabung Space (fungsional, `noindex`) | `pages/qarib-join.html` |
-| `qarib-drive-picker` | Qarib | Google Drive Picker (fungsional) | `pages/qarib-drive-picker.html` |
 
 Halaman `page` disalin apa adanya dari `pages/`, hanya canonical + token `{{url:<slug>}}` /
-`{{contactEmail}}` yang diproses. `qarib-join` dan `qarib-drive-picker` sengaja tidak masuk
+`{{contactEmail}}` yang diproses. `qarib-join` sengaja tidak masuk
 `sitemap.xml` karena halaman fungsional. Link di `qarib-app` diarahkan ke route `.html` baru
 lewat token `{{url:...}}`.
 
@@ -147,4 +146,4 @@ selama masa transisi. Setelah halaman di repo ini terverifikasi, repo lama bisa 
   karena berada di root domain — atau pindahkan `baseUrl`/hosting ke root terlebih dahulu.
 
 Repo non-legal yang **tidak boleh dihapus/dipindah** karena dipakai aplikasi:
-`qarib-join`, `qarib-drive-picker`, `qamera-web`, dan `app-ads.txt` di root domain.
+`qarib-join`, `qamera-web`, dan `app-ads.txt` di root domain.
